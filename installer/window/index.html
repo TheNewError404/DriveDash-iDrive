@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>DriveDash Installer</title>
+<link rel="stylesheet" href="style.css">
+<script src="window.js" defer></script>
+</head>
+<body data-step="connect">
+<header>
+  <p class="name"><img src="mark.svg" alt=""><span><b>Drive</b>Dash</span></p>
+  <ol class="steps" aria-label="Steps">
+    <li data-for="connect">Connect</li>
+    <li data-for="ready">Install</li>
+    <li data-for="restarting">Restart</li>
+  </ol>
+</header>
+
+<main>
+  <div class="work">
+    <section data-step="connect">
+      <h1>Connect the car</h1>
+      <ul class="needs">
+        <li>Ignition on</li>
+        <li>ENET cable between the car and this PC</li>
+        <li>SSH unlocked on the iDrive</li>
+      </ul>
+      <form id="connect">
+        <label for="password">iDrive root password</label>
+        <input id="password" type="password" autocomplete="off" spellcheck="false">
+        <details>
+          <summary>Set the address by hand</summary>
+          <div class="address">
+            <label>Address<input id="host" placeholder="169.254.199.99" autocomplete="off" spellcheck="false"></label>
+            <label>Port<input id="port" value="22" inputmode="numeric" autocomplete="off"></label>
+          </div>
+        </details>
+        <div class="buttons">
+          <button class="main">Connect</button>
+          <button type="button" id="cancel" hidden>Stop</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-step="ready">
+      <h1 id="title"></h1>
+      <p id="software" class="mark"></p>
+      <p id="next" class="lead"></p>
+      <div id="agree">
+        <p>Made on a 435i with the N55 engine. On another engine, values can be missing or wrong.</p>
+        <label class="tick"><input id="accepted" type="checkbox"><span>I install it at my own risk</span></label>
+      </div>
+      <div class="buttons">
+        <button class="main" id="act"></button>
+        <button id="remove">Remove</button>
+        <button id="leave">Disconnect</button>
+      </div>
+    </section>
+
+    <section data-step="restarting">
+      <h1 id="wait"></h1>
+      <p id="after" class="lead"></p>
+      <div class="buttons"><button class="main" id="again">Connect again</button></div>
+    </section>
+
+    <div id="progress" hidden>
+      <div class="bar"><i></i></div>
+      <p></p>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </div>
+  <div class="picture"><img src="dashboard.webp" alt="DriveDash under full load"></div>
+</main>
+
+<footer>
+  <p><button class="link repo" id="repo" title="Open DriveDash on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    Luca - TheNewError404 / DriveDash-iDrive</button></p>
+  <p><button class="link" id="details">Details</button><button class="link" id="licenses">Licenses</button><span id="version"></span></p>
+</footer>
+
+<dialog id="other">
+  <h1>Different iDrive software</h1>
+  <p>DriveDash has run on one software version only, and this car has another. It may not start, or show wrong values.</p>
+  <p>You can remove it again with this installer.</p>
+  <div class="buttons">
+    <button class="main warn" id="anyway">Install anyway</button>
+    <button id="back">Back</button>
+  </div>
+</dialog>
+
+<dialog id="lines">
+  <h1 id="about"></h1>
+  <pre tabindex="0"></pre>
+  <div class="buttons"><button class="main" id="close">Close</button><button id="copy">Copy</button><button id="chromium" hidden>Chromium licenses</button></div>
+</dialog>
+</body>
+</html>

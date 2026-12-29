@@ -1,0 +1,65 @@
+{
+  "name": "drivedash-idrive",
+  "version": "0.1.0",
+  "description": "BMW iDrive dashboard with live engine data for the original NBT head unit",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=21"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --publish never",
+    "test": "node --test \"apps/*/installer/tests/*.test.js\" \"installer/tests/*.test.js\""
+  },
+  "main": "installer/main.js",
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  },
+  "author": "Luca - TheNewError404",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "io.github.thenewerror404.drivedash",
+    "productName": "DriveDash Installer",
+    "copyright": "Copyright (C) 2026 Luca - TheNewError404",
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "build/installer"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "installer/window/icon.ico"
+    },
+    "nsis": {
+      "packElevateHelper": false
+    },
+    "portable": {
+      "artifactName": "DriveDash-Installer-${version}.exe",
+      "unpackDirName": true
+    },
+    "files": [
+      "package.json",
+      "LICENSE",
+      "NOTICE.md",
+      "installer/*.js",
+      "installer/tested.json",
+      "installer/window/*",
+      "apps/my-dashboard/installer/*.js",
+      "installer/car/*.js",
+      "!**/*.node",
+      "!**/pagent.exe"
+    ],
+    "extraResources": [
+      {
+        "from": "build/payload/my-dashboard",
+        "to": "payload"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// the app's folder on the head unit, nbt_dash's event register in it, the driver's choice and Chrono's runs
+#ifndef APPS_MY_DASHBOARD_EVENT_FILES_H
+#define APPS_MY_DASHBOARD_EVENT_FILES_H
+#ifndef DASH_HOME
+#define DASH_HOME "/var/opt/hmi/data/rw/Plugins/MyDashboard"
+#endif
+// a full register becomes the old one, so the two never take more than twice register_bytes
+#define EVENT_REGISTER DASH_HOME "/events.txt"
+#define EVENT_REGISTER_OLD DASH_HOME "/events-old.txt"
+// there while the driver wants no reading in the background, while its first minutes run, and once they went well
+#define BACKGROUND_OFF DASH_HOME "/background-off"
+#define BACKGROUND_TRIAL DASH_HOME "/background-trial"
+#define BACKGROUND_PROVEN DASH_HOME "/background-proven"
+// Chrono's runs; and there while its first pictures are drawn, once that went well, after it was cut short, and when
+// it is off for this library
+#define CHRONO_RUNS DASH_HOME "/chrono.txt"
+#define CHRONO_TRIAL DASH_HOME "/chrono-trial"
+#define CHRONO_PROVEN DASH_HOME "/chrono-proven"
+#define CHRONO_AGAIN DASH_HOME "/chrono-again"
+#define CHRONO_OFF DASH_HOME "/chrono-off"
+// the longest text the page hands over at once
+enum { event_bytes = 6144, register_bytes = 256 * 1024 };
+#endif

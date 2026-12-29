@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// what DriveDash puts on the head unit, and what its programs write next to it
+const NAME = 'MyDashboard';
+
+module.exports = {
+  folder: '/var/opt/hmi/data/rw/Plugins/' + NAME,
+  pageLog: '/fs/ram3/my-dashboard-page.log',
+  // iDrive loads the page that this file names, so it is copied last and deleted first
+  entry: NAME + '.manifest',
+  files: ['lib' + NAME + '.so', NAME + '.xml', NAME + '_ALL_Texts.zip', NAME + '_ALL_Images.zip', 'nbt_dash'],
+  programs: ['lib' + NAME + '.so', 'nbt_dash'],
+  // from earlier versions: an update deletes it
+  old: ['nbt_sport'],
+  // the page starts only with this one there
+  armed: 'armed',
+  // how the page's earlier starts went: a new version has to prove itself again
+  starts: ['attempt', 'disabled', 'proven', 'active', 'displayed'],
+  // the driver's own: an update keeps them, a removal deletes them
+  kept: ['events.txt', 'events-old.txt', 'chrono.txt', 'background-off', 'background-trial', 'background-proven',
+    'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off'],
+};

@@ -1,0 +1,37 @@
+# Private files: libraries of the head unit, car dumps, SSH settings
+/local/
+
+# Build output
+/build/
+payload
+
+# Keys and host pinning
+*.pem
+*.ppk
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+*_known_hosts
+
+# Archives and logs, which may contain private data
+*.zip
+*.log
+
+# Programs built for the head unit
+*.so
+nbt_dash
+nbt_sport
+
+# Python and Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

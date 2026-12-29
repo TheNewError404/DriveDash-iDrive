@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<!-- DriveDash iDrive page: the flag button shows the session's maxima, the one under it opens Chrono, whose flag
+     button shows the best runs; OPTION shows the
+     project's address above the settings, and both open them -->
+<pluginApps>
+  <pluginApp applicationType="VehicleInformation" applicationWeight="207" text="DriveDash">
+    <entryButton id="1" action="2" model="3"/>
+    <actions>
+      <hmiAction id="2" target="10" targetModel="5"/>
+      <raAction id="22"/>
+      <raAction id="23"/>
+      <hmiAction id="25" target="40"/>
+      <hmiAction id="51" target="50"/>
+      <raAction id="54"/>
+      <raAction id="58"/>
+    </actions>
+    <models>
+      <textIdModel id="3" textId="1" preinst="false"/>
+      <textIdModel id="4" textId="2" preinst="false"/>
+      <raIntModel id="5" value="10"/>
+      <raBoolModel id="24"/>
+      <textIdModel id="26" textId="3" preinst="false"/>
+      <textIdModel id="27" textId="4" preinst="false"/>
+      <imageIdModel id="30" imageId="56892" preinst="true"/>
+      <imageIdModel id="53" imageId="56410" preinst="false"/>
+      <textIdModel id="56" textId="5" preinst="false"/>
+      <raBoolModel id="59"/>
+      <textIdModel id="61" textId="7" preinst="false"/>
+      <textIdModel id="93" textId="8" preinst="false"/>
+      <textIdModel id="94" textId="9" preinst="false"/>
+      <raImageModel id="62"/>
+      <raImageModel id="63"/>
+      <raImageModel id="64"/>
+      <imageIdModel id="65" imageId="56402"/>
+    </models>
+    <events>
+      <focusEvent id="20" target="10"/>
+    </events>
+    <hmiStates>
+      <toolbarHmiState id="10" textModel="4" text="DriveDash">
+        <properties>
+          <property id="24" value="13"/>
+        </properties>
+        <components>
+        </components>
+        <toolbarComponents>
+          <button action="22" id="101" imageModel="30"/>
+          <button action="51" id="52" imageModel="53"/>
+        </toolbarComponents>
+        <optionComponents>
+          <button id="119" action="25" model="94" text="github.com/TheNewError404/DriveDash-iDrive"/>
+          <button id="103" action="25" model="26" text="DriveDash settings"/>
+        </optionComponents>
+      </toolbarHmiState>
+      <hmiState id="40" parentId="10" textModel="26" text="DriveDash settings">
+        <components>
+          <checkbox id="102" action="23" model="24" textModel="27" text="Keep reading behind other pages"/>
+          <checkbox id="60" action="58" model="59" textModel="61" text="Clear the best runs of Chrono"/>
+          <label id="95" model="93"><properties><property id="2" value="false"/></properties></label>
+          <label id="96" model="94"><properties><property id="2" value="false"/></properties></label>
+        </components>
+      </hmiState>
+      <toolbarHmiState id="50" parentId="10" textModel="56" text="Chrono">
+        <properties>
+          <property id="24" value="13"/>
+        </properties>
+        <components>
+        </components>
+        <toolbarComponents>
+          <button action="54" id="55" imageModel="30"/>
+        </toolbarComponents>
+        <optionComponents>
+          <button id="120" action="25" model="94" text="github.com/TheNewError404/DriveDash-iDrive"/>
+          <button id="57" action="25" model="26" text="DriveDash settings"/>
+        </optionComponents>
+      </toolbarHmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>
