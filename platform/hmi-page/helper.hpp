@@ -6,6 +6,10 @@
 #include <sys/types.h>
 
 namespace hmi {
+// starts a program apart from iDrive, with what it says added to a file; below 1 when it does not start
+pid_t launch(const char* path, const char* output);
+bool alive(pid_t);
+
 class Helper {
 public:
     explicit Helper(const char* path) : path_(path), last_(0), earlier_(0), started_(0) {}

@@ -15,7 +15,7 @@ char libraries[] = "LD_LIBRARY_PATH=/opt/sys/lib:/lib:/usr/lib:/boot/lib";
 char programs[] = "PATH=/bin:/usr/bin:/boot/bin";
 char* surroundings[] = {libraries, programs, 0};
 
-pid_t launch(const char* path, int output) {
+pid_t run(const char* path, int output) {
     struct inheritance how;
     memset(&how, 0, sizeof how);
     how.flags = SPAWN_NOZOMBIE | SPAWN_SETGROUP | SPAWN_SETSIGMASK | SPAWN_SETSIGDEF;
@@ -27,20 +27,26 @@ pid_t launch(const char* path, int output) {
     return spawn(path, 3, channels, &how, arguments, surroundings);
 }
 
-bool alive(pid_t pid) { return pid > 1 && kill(pid, 0) == 0; }
 }
+
+pid_t launch(const char* path, const char* output) {
+    enum { longest_log = 256 * 1024 };
+    const int log = open(output, O_WRONLY | O_CREAT | O_APPEND, 0600);
+    if (log < 0) return -1;
+    if (lseek(log, 0, SEEK_END) > longest_log) ftruncate(log, 0);
+    const pid_t pid = run(path, log);
+    close(log);
+    return pid;
+}
+
+bool alive(pid_t pid) { return pid > 1 && kill(pid, 0) == 0; }
 
 bool Helper::running() const { return alive(last_) || alive(earlier_); }
 
 void Helper::start(uint64_t now) {
-    enum { longest_log = 256 * 1024 };
     started_ = now;
-    const int log = open(files.program_log, O_WRONLY | O_CREAT | O_APPEND, 0600);
-    if (log < 0) return note("the program's log cannot be opened");
-    if (lseek(log, 0, SEEK_END) > longest_log) ftruncate(log, 0);
     if (alive(last_)) earlier_ = last_;
-    last_ = launch(path_, log);
-    close(log);
+    last_ = launch(path_, files.program_log);
     if (last_ < 1) note("the program does not start");
 }
 }
