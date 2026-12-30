@@ -9,8 +9,8 @@
 
 ![The dashboard in the car, with the engine idling](docs/images/dashboard-car.jpg)
 
-DriveDash runs on the car's own head unit, as a page under **Vehicle information**. It has a live engine dashboard and
-a timer for acceleration and braking.
+DriveDash runs on the car's own head unit, as a page under **Vehicle information**. It has a live engine dashboard, a
+timer for acceleration and braking, and a rev bar with the directions of Google Maps in the factory head-up display.
 
 *The three pictures with the car around the screen are photos, straightened and with their contrast raised. The others
 are drawn on a PC with example values.*
@@ -56,10 +56,22 @@ The address of this page stands on the iDrive too, under **OPTION**, above **Dri
 A value that is missing shows a dash, never a guess. The [app's README](apps/my-dashboard/README.md) lists where every
 value comes from.
 
+### Head-up display
+
+A bar for the engine speed and the gear in the factory head-up display, and the next turn while Google Maps guides in
+Android Auto. In the evening it turns orange, as the car's own signs do. A box in the settings turns it off.
+
+![The head-up display by day and in the evening](docs/images/head-up-display.png)
+
+![The same on the way to a motorway exit](docs/images/hud-preview.gif)
+
+*Drawn on a PC with an example route; the speed and the warnings stay the car's own.*
+
 ### Your drives on the PC
 
 DriveDash writes down each drive on the car. The installer copies them to the PC and shows speed, boost against its
 target, mixture, ignition and temperatures on one line of time: point at a moment to read it, drag to look closer.
+A box in the settings behind **OPTION** turns the writing off.
 
 ![A whole drive in the installer](docs/images/installer-drives.png)
 
@@ -87,6 +99,7 @@ the seconds around each alarm are there too. A drive holds no position and nothi
 | Dashboard, its values and reading while another page is shown | driven with |
 | Chrono: its pictures and the detection of runs | driven with |
 | Alarms | no real fault has tested them |
+| Head-up display | its pictures were seen in the car; the program that shows them by itself was tried on a PC only |
 | Writing down the drives, and other engines than the N55 | tried on a PC only |
 | Installer for Windows | driven with; its page of the drives was tried with a simulated car only |
 
@@ -94,11 +107,8 @@ the seconds around each alarm are there too. A drive holds no position and nothi
 
 - **Diagnosis:** the faults of the car's control units on a page of their own, and an engine check that compares the six
   cylinders at idle.
-- **Head-up display:** an engine speed bar and the directions of Google Maps in the factory head-up display.
-
-![A first look at the head-up display](docs/images/hud-preview.gif)
-
-*By day and in the evening. A preview drawn on a PC with an example route; the speed is the car's own.*
+- **The speed limit in the head-up display.** Its sign is drawn, but where the car keeps the limit is not known yet:
+  Google Maps does not send it to the car.
 
 ## Which car
 
