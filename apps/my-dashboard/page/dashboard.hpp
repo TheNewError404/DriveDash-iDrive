@@ -5,6 +5,7 @@
 #include "apps/my-dashboard/page/background.hpp"
 #include "apps/my-dashboard/page/draw.hpp"
 #include "apps/my-dashboard/page/further.hpp"
+#include "apps/my-dashboard/page/hud_switch.hpp"
 #include "apps/my-dashboard/page/probe.hpp"
 #include "apps/my-dashboard/page/view_switch.hpp"
 #include "platform/hmi-page/screen.hpp"
@@ -66,6 +67,7 @@ public:
 
     void attach(hmi::Page& page) {
         background_.attach(page);
+        hud_.attach(page);
         further_.attach(page);
     }
     void close() { further_.close(); }
@@ -73,10 +75,12 @@ public:
     // the next beat shows in the settings' boxes what holds, from the first picture on, before they are opened
     void refresh() {
         background_.refresh();
+        hud_.refresh();
         further_.refresh();
     }
     void boxes(bmw::PluginApp& page) {
         background_.show(page);
+        hud_.show(page);
         further_.boxes(page);
     }
     // the flag button, outside the page's lock
@@ -116,6 +120,7 @@ private:
     Trip trip_;
     Probe probe_;
     Background background_;
+    HudSwitch hud_;
     Further further_;
     uint64_t since_;  // the first tick of this visit
     bool blink_;

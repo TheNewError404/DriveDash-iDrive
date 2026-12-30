@@ -56,6 +56,7 @@ bmw::PluginApp* create(bmw::IDispatcher& dispatcher, const char* name, const bmw
         hmi::note("iDrive did not take the page");
         return 0;
     }
+    dash::HudSwitch::start();
     return &made->page;
 }
 

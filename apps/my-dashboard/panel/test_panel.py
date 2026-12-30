@@ -56,10 +56,10 @@ def check_layout(payload, images):
     assert not beside & {IDS.model_side_back, IDS.model_rpm_bar, IDS.model_speed, IDS.model_afr, IDS.model_bars}
 
 
-# OPTION shows the project's address and the settings, a page of its own with two boxes
+# OPTION shows the project's address and the settings, a page of its own with three boxes
 def check_settings(tree, state):
-    header = (HERE.parent / "page/background.hpp").read_text(encoding="utf-8")
-    names = dict(re.findall(r"\b(action|model) = (\d+)", header))
+    headers = [(HERE.parent / f"page/{name}.hpp").read_text(encoding="utf-8") for name in ("background", "hud_switch")]
+    own = [tuple(re.search(rf"\b{kind} = (\d+)", text)[1] for kind in ("action", "model")) for text in headers]
     menus = tree.findall(".//optionComponents")
     assert len(menus) == len(tree.findall(".//toolbarHmiState"))
     for menu in menus:
@@ -69,7 +69,7 @@ def check_settings(tree, state):
     settings = tree.find(f".//hmiState[@id='{target}']")
     assert settings.get("parentId") == state.get("id")
     boxes = [(box.get("action"), box.get("model")) for box in settings.findall("components/checkbox")]
-    assert boxes == [(names["action"], names["model"]), (str(IDS.chrono_clear_action), str(IDS.chrono_clear_model))]
+    assert boxes == [*own, (str(IDS.chrono_clear_action), str(IDS.chrono_clear_model))]
     for action, model in boxes:
         assert tree.find(f".//raAction[@id='{action}']") is not None
         assert tree.find(f".//raBoolModel[@id='{model}']") is not None

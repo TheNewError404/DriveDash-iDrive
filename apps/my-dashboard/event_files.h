@@ -19,6 +19,11 @@
 #define CHRONO_PROVEN DASH_HOME "/chrono-proven"
 #define CHRONO_AGAIN DASH_HOME "/chrono-again"
 #define CHRONO_OFF DASH_HOME "/chrono-off"
+// the program that draws in the head-up display by itself, there while it may start with the car, and there while the
+// driver does not want it
+#define HUD_PROGRAM DASH_HOME "/nbt_hud_solo"
+#define HUD_ON DASH_HOME "/hud-solo-on"
+#define HUD_OFF DASH_HOME "/hud-off"
 // the longest text the page hands over at once
 enum { event_bytes = 6144, register_bytes = 256 * 1024 };
 #endif

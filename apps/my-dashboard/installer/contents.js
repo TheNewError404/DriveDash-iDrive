@@ -7,8 +7,14 @@ module.exports = {
   pageLog: '/fs/ram3/my-dashboard-page.log',
   // iDrive loads the page that this file names, so it is copied last and deleted first
   entry: NAME + '.manifest',
-  files: ['lib' + NAME + '.so', NAME + '.xml', NAME + '_ALL_Texts.zip', NAME + '_ALL_Images.zip', 'nbt_dash'],
-  programs: ['lib' + NAME + '.so', 'nbt_dash'],
+  files: ['lib' + NAME + '.so', NAME + '.xml', NAME + '_ALL_Texts.zip', NAME + '_ALL_Images.zip', 'nbt_dash',
+    'nbt_hud_solo'],
+  programs: ['lib' + NAME + '.so', 'nbt_dash', 'nbt_hud_solo'],
+  // draws in the head-up display until it is asked to end, and clears it then
+  drawing: 'nbt_hud_solo',
+  // there while that program may start with the car; the second one tells it of a crash of its own
+  switches: ['hud-solo-on'],
+  marks: ['hud-solo-mark'],
   // from earlier versions: an update deletes it
   old: ['nbt_sport'],
   // the page starts only with this one there
@@ -17,5 +23,5 @@ module.exports = {
   starts: ['attempt', 'disabled', 'proven', 'active', 'displayed'],
   // the driver's own: an update keeps them, a removal deletes them
   kept: ['events.txt', 'events-old.txt', 'chrono.txt', 'background-off', 'background-trial', 'background-proven',
-    'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off'],
+    'hud-off', 'hud-solo.txt', 'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off'],
 };
