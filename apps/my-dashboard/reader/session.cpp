@@ -16,7 +16,11 @@ bool Session::check(long long now) {
 
 bool Session::queue(long long now, bool load) {
     if (!check(now) || !turn_.idle() || now < due_ms_) return false;
-    if (doubt_) {
+    if (engine_ && engine_->kind == unknown) return false;
+    if (!engine_) {
+        request_ = Request();
+        request_.add(silent_ ? boost : identity);
+    } else if (doubt_) {
         // one value alone shows whether the DME answers at all
         request_ = Request();
         request_.add(boost);

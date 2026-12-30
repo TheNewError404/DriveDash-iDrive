@@ -7,7 +7,7 @@
 
 namespace dme {
 enum Result { value_reply, pending_reply, refused_reply, bad_reply };
-// the identifiers of one request; part numbers the cylinders and the knock counters
+// the identifiers of one request; part numbers the places in the firing order and the knock counters
 struct Request {
     Item item[group_max];
     unsigned part[group_max], count;
@@ -75,7 +75,7 @@ enum { by_head_unit = 0xF063, routine_done = 0x71, refusal = 0x7F, values_follow
 inline Result answers(const Request& wanted, Bytes& dme, Reply& out) {
     for (unsigned i = 0; i < wanted.count; ++i) {
         if (dme.two() != did(wanted.item[i], wanted.part[i])) return bad_reply;
-        out.raw[i] = spec(wanted.item[i]).bytes == 1 ? dme.one() : dme.two();
+        for (unsigned byte = 0; byte < width(wanted.item[i]); ++byte) out.raw[i] = out.raw[i] * 256 + dme.one();
     }
     return dme.whole() ? value_reply : bad_reply;
 }

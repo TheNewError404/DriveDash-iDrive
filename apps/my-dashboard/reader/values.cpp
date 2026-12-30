@@ -27,12 +27,12 @@ void Session::pair(unsigned second, long long now) {
     plan_.answered(advance);
     ring_.add(request_.part[second - 1], angle, next_angle, now);
     set(behind, angle < next_angle ? next_angle - angle : angle - next_angle, now);
-    set(behind_who, int(request_.part[angle < next_angle ? second - 1 : second]), now);
+    set(behind_who, ring_.cylinder(request_.part[angle < next_angle ? second - 1 : second]), now);
     const long long oldest = ring_.oldest(now);
     if (!oldest) return;
     int retard[cylinders];
     if (!ring_.retards(retard)) return;
-    for (int i = 0; i < cylinders; ++i) set(Item(retard_1 + i), retard[i], oldest);
+    for (int i = 0; i < ring_.count(); ++i) set(Item(retard_1 + i), retard[i], oldest);
 }
 
 void Session::store(const Reply& reply, long long now) {

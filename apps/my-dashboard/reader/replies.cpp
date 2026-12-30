@@ -3,7 +3,27 @@
 #include "apps/my-dashboard/reader/session.hpp"
 
 namespace dme {
+// a DME that answers three times, but not this question, is taken for the one of the first car
+void Session::identify(const Reply& reply, Result result) {
+    const bool named = !silent_ && result == value_reply;
+    silent_ = false;
+    pauses_ = 0;
+    if (named) return settle(find_engine(reply.raw[0]), reply.raw[0]);
+    unsigned count;
+    if (++nameless_ >= nameless_limit) settle(*engines(count), 0);
+}
+
+void Session::settle(const Engine& engine, unsigned index) {
+    engine_ = event_.engine = &engine;
+    event_.index = index;
+    if (engine.kind == unknown) return;
+    kind() = engine.kind;
+    ring_.fit(engine.cylinders);
+    plan_.fit(engine.cylinders);
+}
+
 void Session::answered(const Reply& reply, Result result, long long now) {
+    if (!engine_) return identify(reply, result);
     event_.fresh = true;
     event_.asked = request_;
     event_.result = result;
@@ -48,6 +68,11 @@ void Session::suspect(unsigned nrc) {
 
 // after a group, one read alone tells whether the DME is there; a single read with nothing means it is not
 void Session::unanswered(const char* why, long long now) {
+    if (!engine_ && !silent_) {
+        silent_ = true;
+        return;
+    }
+    silent_ = false;
     // values had come before, so the pace may be the reason
     if (heard_) pace_ms_ = gap_ms;
     if (request_.count > 1) {

@@ -26,12 +26,8 @@ public:
         take();
     }
 
-    // a value is shown only for a while after it was read; the reads are slower without grouped requests
     Value item(dme::Item i) const {
-        static const unsigned window_ms[dme::items] = {2000, 8000, 15000, 45000, 70000, 120000, 30000, 14000, 8000,
-                                                       8000, 300000, 20000, 14000, 70000, 8000, 20000, 12000, 10000,
-                                                       10000, 10000, 10000, 10000, 10000, 10000, 10000};
-        return recent(now_, record_.ms[i], window_ms[i]) ? Value(record_.value[i]) : Value();
+        return recent(now_, record_.ms[i], dme::window_ms(i)) ? Value(record_.value[i]) : Value();
     }
 
     // when the value was read, for a cylinder's retard the oldest of the angles behind it

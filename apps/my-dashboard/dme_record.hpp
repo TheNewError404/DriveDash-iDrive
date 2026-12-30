@@ -18,9 +18,19 @@ enum Item {
     // worked out by the reader, cylinder by cylinder; nothing asks the DME for them
     retard_1 = asked_items, retard_2, retard_3, retard_4, retard_5, retard_6,
     // of the last two angles, read together: how far one stays behind the other, and its cylinder from 0
-    behind, behind_who, items
+    behind, behind_who, items,
+    // which engine this is, asked once and not published
+    identity = items
 };
 enum { cylinders = 6, record_bytes = 704 };
+
+// a value counts only for a while after it was read; the reads are slower without grouped requests
+inline unsigned window_ms(int item) {
+    static const unsigned all[items] = {2000, 8000, 15000, 45000, 70000, 120000, 30000, 14000, 8000, 8000, 300000,
+                                        20000, 14000, 70000, 8000, 20000, 12000, 10000, 10000, 10000, 10000, 10000,
+                                        10000, 10000, 10000};
+    return all[item];
+}
 
 // times are monotonic milliseconds, zero while a value has not been read
 struct Record {

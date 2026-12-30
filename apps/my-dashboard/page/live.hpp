@@ -20,6 +20,9 @@ inline Value ratio(const Value& lambda) {
     return Value(clamp((lambda.value * 147 + 500) / 1000, 0, 299));
 }
 
+// the tile has room for a petrol engine's rail; a diesel's goes to the drives only
+inline Value petrol_rail(const Value& bar) { return bar.valid && bar.value <= 300 ? bar : Value(); }
+
 inline Readings current(const Vitals& car, const Dme& dme) {
     Readings r;
     r.rpm = car.rpm();
@@ -35,8 +38,8 @@ inline Readings current(const Vitals& car, const Dme& dme) {
     r.iat = dme.item(dme::intake_air);
     r.gearbox = dme.item(dme::gearbox);
     r.exhaust = dme.item(dme::exhaust);
-    r.rail = dme.item(dme::rail);
-    r.rail_target = dme.item(dme::rail_target);
+    r.rail = petrol_rail(dme.item(dme::rail));
+    r.rail_target = petrol_rail(dme.item(dme::rail_target));
     r.wastegate = dme.item(dme::wastegate);
     r.boost_target = gauge(dme.item(dme::boost_target), air);
     r.afr = ratio(dme.item(dme::lambda));

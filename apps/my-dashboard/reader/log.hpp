@@ -12,6 +12,7 @@ public:
 
     void report(const Event& event, Status status, long long now) {
         if (event.note) fprintf(stderr, "nbt_dash %s\n", event.note);
+        if (event.engine) fprintf(stderr, "nbt_dash engine %06X, %s\n", event.index, event.engine->name);
         const unsigned first = event.asked.count ? did(event.asked.item[0], event.asked.part[0]) : 0;
         if (status != ok) {
             fprintf(stderr, "nbt_dash ends with %d: %s; last asked for %04X, last refusal %02X\n", int(status),

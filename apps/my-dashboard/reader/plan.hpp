@@ -8,9 +8,16 @@
 namespace dme {
 class Plan {
 public:
-    Plan() : limit_(group_max), turn_(0), edge_(0), counter_(0), dropped_(0), answered_(0), angles_(0) { begin(); }
+    Plan() : limit_(group_max), cylinders_(cylinders), turn_(0), edge_(0), counter_(0), dropped_(0), answered_(0),
+             angles_(0) { begin(); }
 
     unsigned limit() const { return limit_; }
+    // what this engine does not have is never asked
+    void fit(unsigned count) {
+        cylinders_ = count;
+        for (int i = 0; i < asked_items; ++i)
+            if (!spec(Item(i)).did || (i == advance && !count)) drop(Item(i));
+    }
     void drop(Item item) { dropped_ |= 1u << item; }
     // the DME knows this value
     void answered(Item item) { answered_ |= 1u << item; }
@@ -53,9 +60,9 @@ public:
         const bool pair = pairs(load);
         if (!dropped(boost) && (limit_ == 1 ? turn_ % 2 : limit_ > 2 || !pair)) out.add(boost);
         if (pair) {
-            out.add(advance, Ring::cylinder(edge_));
-            out.add(advance, Ring::cylinder(edge_ + 1));
-            edge_ = (edge_ + 1) % cylinders;
+            out.add(advance, edge_);
+            edge_ = (edge_ + 1) % cylinders_;
+            out.add(advance, edge_);
         }
         while (out.count < limit_) {
             int item = earliest(out, false);
@@ -113,7 +120,7 @@ private:
         if (item == knock) counter_ = (counter_ + 1) % knock_counters;
     }
 
-    unsigned limit_, turn_, edge_, counter_;
+    unsigned limit_, cylinders_, turn_, edge_, counter_;
     unsigned dropped_, answered_;  // a bit for each value
     unsigned angles_;              // the turn from which the ignition is asked again
     unsigned due_[asked_items];
