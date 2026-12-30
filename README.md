@@ -100,6 +100,8 @@ generations are not supported.
 
 ## Install
 
+![The installer, before it connects to the car](docs/images/installer-connect.png)
+
 1. Download `DriveDash-Installer-0.1.0.exe` from the releases of this repository and start it. It is one file and
    installs nothing on the PC. Windows may show a blue "Windows protected your PC" screen, because the program is new
    and not signed. If you downloaded it from this page, press **More info**, then **Run anyway**.
@@ -108,6 +110,8 @@ generations are not supported.
 4. **Leave the ignition on for two minutes after the restart.** If it goes off earlier, DriveDash disappears from the
    menu the next time. Nothing is broken: install it again and wait the two minutes.
 5. Open **Vehicle information**, then **DriveDash**, and leave it on the screen for 30 seconds.
+
+![The installer when DriveDash is on the car](docs/images/installer-done.png)
 
 The iDrive needs SSH access before this; the installer does not unlock it. When your iDrive has other software than the
 car DriveDash was made on, the installer says so and asks before it goes on, and it stops
