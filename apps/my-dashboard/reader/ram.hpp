@@ -27,11 +27,12 @@ inline bool take_lock(const char* path) {
     return false;
 }
 
-// what the page asks for: wanted while it goes on, load while the engine is at full load, rest while another page
-// is shown
+// what the page asks for: wanted while it goes on, load while the engine is at full load, track when the driver chose
+// that mode, rest while another page is shown
 struct Demand {
-    bool wanted, load, rest;
-    Demand() : wanted(false), load(false), rest(false) {}
+    bool wanted, load, track, rest;
+    Demand() : wanted(false), load(false), track(false), rest(false) {}
+    Pace pace() const { return !load ? pace_usual : track ? pace_track : pace_load; }
 };
 
 // the page writes its clock and what it wants on every tick
@@ -46,6 +47,7 @@ inline Demand demand(long long now) {
     const int want = atoi(rest);
     asked.wanted = true;
     asked.load = (want & want_load) != 0;
+    asked.track = (want & want_track) != 0;
     asked.rest = (want & want_rest) != 0;
     return asked;
 }

@@ -14,6 +14,8 @@
 #define BACKGROUND_PROVEN DASH_HOME "/background-proven"
 // there while the driver wants no drives recorded
 #define DRIVES_OFF DASH_HOME "/drives-off"
+// there while the driver wants the track mode, which is off from the start
+#define TRACK_ON DASH_HOME "/track-on"
 // Chrono's runs; and there while its first pictures are drawn, once that went well, after it was cut short, and when
 // it is off for this library
 #define CHRONO_RUNS DASH_HOME "/chrono.txt"

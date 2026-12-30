@@ -72,8 +72,8 @@ public:
     }
 
     bool check(long long now);
-    // load: the engine is at full load, where other values matter more
-    bool queue(long long now, bool load);
+    // at full load other values matter more
+    bool queue(long long now, Pace pace);
     bool begin(long long now);
     void sent(bool success, long long now);
     void receive(const uint8_t* p, size_t size, long long now);

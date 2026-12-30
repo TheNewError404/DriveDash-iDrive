@@ -56,9 +56,9 @@ def check_layout(payload, images):
     assert not beside & {IDS.model_side_back, IDS.model_rpm_bar, IDS.model_speed, IDS.model_afr, IDS.model_bars}
 
 
-# OPTION shows the project's address and the settings, a page of its own with four boxes
+# OPTION shows the project's address and the settings, a page of its own with five boxes
 def check_settings(tree, state):
-    switches = "background", "hud_switch", "drive_switch"
+    switches = "background", "hud_switch", "drive_switch", "track_switch"
     headers = [(HERE.parent / f"page/{name}.hpp").read_text(encoding="utf-8") for name in switches]
     own = [tuple(re.search(rf"\b{kind} = (\d+)", text)[1] for kind in ("action", "model")) for text in headers]
     menus = tree.findall(".//optionComponents")

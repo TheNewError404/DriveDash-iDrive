@@ -14,8 +14,8 @@ class Trip {
 public:
     Trip() : now_(0), pressed_(false) {}
 
-    // to the time of this tick; after a gap nothing earlier counts
-    void advance(uint64_t now, Demand demand) {
+    // to the time of this tick; after a gap nothing earlier counts. track: the driver chose that mode for full load
+    void advance(uint64_t now, Demand demand, bool track) {
         if (!recent(now, now_, 3000)) {
             motion.clear();
             dme.clear();
@@ -26,7 +26,7 @@ public:
         now_ = now;
         vitals.follow(now);
         motion.expire(now);
-        dme.tick(now, pressed_, demand);
+        dme.tick(now, !pressed_ ? dme::pace_usual : track ? dme::pace_track : dme::pace_load, demand);
     }
 
     Judged follow(const Readings& live) {

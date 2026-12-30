@@ -83,7 +83,7 @@ void Tunnel::go_on(const Demand& demand, long long now) {
     session_.take(now);
     if (!demand.wanted) return session_.cancel();
     const bool slow = demand.rest && !demand.load;
-    if ((slow && now < rest_next_) || !session_.queue(now, demand.load)) return;
+    if ((slow && now < rest_next_) || !session_.queue(now, demand.pace())) return;
     rest_next_ = now + rest_gap_ms;
     pthread_cond_signal(&asked_);
 }

@@ -14,7 +14,7 @@ bool Session::check(long long now) {
     return status_ == ok;
 }
 
-bool Session::queue(long long now, bool load) {
+bool Session::queue(long long now, Pace pace) {
     if (!check(now) || !turn_.idle() || now < due_ms_) return false;
     if (engine_ && engine_->kind == unknown) return false;
     if (!engine_) {
@@ -28,7 +28,7 @@ bool Session::queue(long long now, bool load) {
         stale_ = false;
         if (struck_) {
             request_ = failed_;
-        } else if (!plan_.next(request_, load)) {
+        } else if (!plan_.next(request_, pace)) {
             fail(exchange_error, "no value left to read");
             return false;
         }

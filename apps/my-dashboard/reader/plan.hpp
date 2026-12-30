@@ -54,10 +54,10 @@ public:
 
     // boost is in every group and in every other single read; every few turns two ignition angles, which leave a
     // group of two no room for it; false once nothing is left to read
-    bool next(Request& out, bool load) {
+    bool next(Request& out, Pace pace) {
         out = Request();
         ++turn_;
-        const bool pair = pairs(load);
+        const bool pair = pairs(pace);
         if (!dropped(boost) && (limit_ == 1 ? turn_ % 2 : limit_ > 2 || !pair)) out.add(boost);
         if (pair) {
             out.add(advance, edge_);
@@ -68,7 +68,7 @@ public:
             int item = earliest(out, false);
             if (item < 0) item = earliest(out, true);
             if (item < 0) break;
-            take(out, Item(item), load);
+            take(out, Item(item), pace);
         }
         if (!out.count && !dropped(boost)) out.add(boost);
         return out.count > 0;
@@ -82,19 +82,20 @@ private:
         for (int i = 0; i < asked_items; ++i) due_[i] = i != ambient;
     }
 
-    // turns between two reads of a value: the smaller, the more often; at full load what matters there comes more
-    // often, and the slow temperatures wait
-    static unsigned period(int item, bool load) {
-        static const unsigned periods[2][asked_items] = {
+    // turns between two reads of a value: the smaller, the more often; they share out the room that there is, so what
+    // comes sooner at full load or in track mode makes others wait
+    static unsigned period(int item, Pace pace) {
+        static const unsigned periods[3][asked_items] = {
             {0, 12, 24, 80, 80, 160, 48, 24, 12, 16, 480, 32, 24, 80, 0, 9, 18},
-            {0, 10, 20, 60, 240, 400, 60, 14, 7, 12, 960, 20, 20, 240, 0, 18, 28}};
-        return periods[load][item];
+            {0, 10, 20, 60, 240, 400, 60, 14, 7, 12, 960, 20, 20, 240, 0, 18, 28},
+            {0, 9, 14, 100, 240, 400, 100, 8, 5, 12, 960, 16, 24, 240, 0, 17, 45}};
+        return periods[pace][item];
     }
 
-    bool pairs(bool load) const {
+    bool pairs(Pace pace) const {
+        static const unsigned apart[2][3] = {{5, 3, 4}, {3, 2, 3}};  // for groups of two, and larger ones
         if (limit_ < 2 || dropped(advance) || turn_ < angles_) return false;
-        const unsigned every = limit_ > 2 ? (load ? 2 : 3) : load ? 3 : 5;
-        return turn_ % every == 0;
+        return turn_ % apart[limit_ > 2][pace] == 0;
     }
 
     bool dropped(int item) const { return dropped_ >> item & 1; }
@@ -102,7 +103,7 @@ private:
     // a group holds one value at most that has never been answered, so that its failure names it, unless there is
     // nothing else to ask; each knock counter is an identifier of its own and can come twice
     bool fits(const Request& out, int item, bool strangers) const {
-        if (!period(item, false) || dropped(item)) return false;
+        if (!period(item, pace_usual) || dropped(item)) return false;
         if (out.holds(Item(item)) && (item != knock || !known(item))) return false;
         return known(item) || strangers || stranger(out) < 0;
     }
@@ -114,8 +115,8 @@ private:
         return best;
     }
 
-    void take(Request& out, Item item, bool load) {
-        due_[item] += period(item, load);
+    void take(Request& out, Item item, Pace pace) {
+        due_[item] += period(item, pace);
         out.add(item, item == knock ? counter_ : 0);
         if (item == knock) counter_ = (counter_ + 1) % knock_counters;
     }

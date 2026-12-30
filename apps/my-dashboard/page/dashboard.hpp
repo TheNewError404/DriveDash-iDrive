@@ -8,6 +8,7 @@
 #include "apps/my-dashboard/page/further.hpp"
 #include "apps/my-dashboard/page/hud_switch.hpp"
 #include "apps/my-dashboard/page/probe.hpp"
+#include "apps/my-dashboard/page/track_switch.hpp"
 #include "apps/my-dashboard/page/view_switch.hpp"
 #include "platform/hmi-page/screen.hpp"
 
@@ -39,7 +40,7 @@ public:
             refresh();
         }
         blink_ = now / 200 % 2;
-        trip_.advance(now, demand_shown);
+        trip_.advance(now, demand_shown, track_.on());
         const Readings live = current(trip_.vitals, trip_.dme);
         const Judged judged = trip_.follow(live);
         further_.follow(trip_, live);
@@ -58,7 +59,7 @@ public:
         trip_.vitals.follow(now);
         if (!background_.on() || !trip_.vitals.running(now)) return false;
         background_.work(now);
-        trip_.advance(now, demand_rest);
+        trip_.advance(now, demand_rest, track_.on());
         const Readings live = current(trip_.vitals, trip_.dme);
         trip_.follow(live);
         further_.follow(trip_, live);
@@ -70,6 +71,7 @@ public:
         background_.attach(page);
         hud_.attach(page);
         drives_.attach(page);
+        track_.attach(page);
         further_.attach(page);
     }
     void close() { further_.close(); }
@@ -79,12 +81,14 @@ public:
         background_.refresh();
         hud_.refresh();
         drives_.refresh();
+        track_.refresh();
         further_.refresh();
     }
     void boxes(bmw::PluginApp& page) {
         background_.show(page);
         hud_.show(page);
         drives_.show(page);
+        track_.show(page);
         further_.boxes(page);
     }
     // the flag button, outside the page's lock
@@ -126,6 +130,7 @@ private:
     Background background_;
     HudSwitch hud_;
     DriveSwitch drives_;
+    TrackSwitch track_;
     Further further_;
     uint64_t since_;  // the first tick of this visit
     bool blink_;

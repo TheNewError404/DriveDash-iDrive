@@ -16,10 +16,27 @@ timer for acceleration and braking, and a rev bar with the directions of Google 
 are drawn on a PC with example values.*
 
 > [!WARNING]
-> **Hobby project, use it at your own risk.** It installs software on your car's head unit, and it has run on **one car
-> only**. Its alarms are rules of thumb and no replacement for the car's own warnings.
+> **Hobby project, use it at your own risk.** It installs software on your car's head unit, and I can test it
+> **on my own car only**. Its alarms are rules of thumb and no replacement for the car's own warnings.
+>
+> **I make it alone, in my free time.** I work on it when I have the time and feel like it, not continuously, and on the
+> features that interest me. I cannot promise to answer every request or to fix what I cannot test.
 >
 > **Never run `/sbin/shutdown` on the head unit.** It causes a boot lock that only disconnecting the battery clears.
+
+## Will it run on my BMW?
+
+**If it has an iDrive 4 (NBT Classic), you can try it.** DriveDash asks the car which engine it has and reads only what
+that one knows.
+
+- **Petrol:** N55, S55, N20, N26, N13, B38, B48, N63TU and S63TU
+- **Diesel:** N47 and N57, with fewer values
+- **Any other engine:** engine and road speed, torque, gear, oil and coolant temperature still come from iDrive itself
+- **Not supported:** NBT Evo, CIC, EntryNav and later generations
+
+I develop and test it on my own car, a 435i with the N55. The other engines are prepared from data
+and tried on a PC only, so values can be missing or wrong there.
+[Which cars](#which-cars) has the details and what the iDrive needs.
 
 ## The pages
 
@@ -35,6 +52,9 @@ highest and lowest values of the session:
 *The third button in this photo is Diagnosis, which comes later.*
 
 ![The dashboard while cruising](docs/images/my-dashboard.png)
+
+**Track mode**, a box in the settings, reads the mixture, the fuel rail and the oil pressure more often at full load. It is
+off from the start.
 
 An alarm turns the panel red and says what is wrong:
 
@@ -92,16 +112,16 @@ the seconds around each alarm are there too. A drive holds no position and nothi
 
 *The drive, the times and the alarm in these pictures are invented.*
 
-## What has been seen on the car
+## What has been seen on my car
 
 | Part | State |
 |---|---|
 | Dashboard, its values and reading while another page is shown | driven with |
 | Chrono: its pictures and the detection of runs | driven with |
 | Alarms | no real fault has tested them |
-| Head-up display | its pictures were seen in the car; the program that shows them by itself was tried on a PC only |
-| Writing down the drives, and other engines than the N55 | tried on a PC only |
-| Installer for Windows | driven with; its page of the drives was tried with a simulated car only |
+| Head-up display | driven with |
+| Writing down the drives, the track mode, and other engines than the N55 | tried on a PC only |
+| Installer for Windows | driven with |
 
 ## Coming later
 
@@ -110,21 +130,21 @@ the seconds around each alarm are there too. A drive holds no position and nothi
 - **The speed limit in the head-up display.** Its sign is drawn, but where the car keeps the limit is not known yet:
   Google Maps does not send it to the car.
 
-## Which car
+## Which cars
+
+What your car needs:
 
 | | |
 |---|---|
-| Car | BMW 435i F32, 2014 |
-| Engine | N55B30 with DME MEVD17.2 |
-| Head unit | NBT Classic (iDrive 4), software G14024I, with SSH access |
+| Head unit | NBT Classic (iDrive 4) with SSH access. With other software than mine the installer says so and asks first |
 | Coding | `REMOTE_HMI` turned on in HU_NBT; without it iDrive loads no app. Leave `TERMINAL_UI` as it is: [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) reports black screens after coding it |
 
-**Other BMWs with the same head unit:** engine and road speed, torque, gear, oil and coolant temperature come from iDrive
-itself. For the rest DriveDash asks which engine it is on and reads only what that one has:
+Engine and road speed, torque, gear, oil and coolant temperature come from iDrive itself, on every engine. The rest depends
+on it:
 
 | Engine | Expected | Tried |
 |---|---|---|
-| N55 (35i) | everything | **yes, on one car** |
+| N55 (35i) | everything | **yes, on my car** |
 | N55, the first ones | boost, mixture, fuel rail, intake and exhaust temperatures, battery | no |
 | S55 (M3, M4) | everything but RON | no |
 | N20, N26 (20i, 28i) | everything | no |
@@ -133,9 +153,10 @@ itself. For the rest DriveDash asks which engine it is on and reads only what th
 | N63TU, S63TU (50i, M5, M6) | boost, oil, mixture, fuel rail and temperatures | no |
 | N47, N57 diesels | boost and its target, temperatures and battery | no |
 
-On an engine that is not in this list the engine's own values show dashes instead of wrong numbers. If you try one of
-them, an issue with what you saw helps everybody. The colours and the shift lights are those of the N55. NBT Evo, CIC,
-EntryNav and later generations are not supported.
+On an engine that is not in this list the engine's own values show dashes instead of wrong numbers. The colours
+and the shift lights are those of the N55, and the head-up display stays off when it is missing or of another size.
+
+The car I test on: BMW 435i F32 of 2014, N55B30 with DME MEVD17.2, head unit software G14024I.
 
 ## What it does to the car
 
@@ -233,7 +254,8 @@ DriveDash is under the [PolyForm Noncommercial License 1.0.0](LICENSE). In short
   author and links here.
 - **You cannot** sell it, install it for money, or use it to sell or advertise a product or a service.
 
-Ideas, reports from other cars and pull requests are welcome. What you send comes in under the same license.
+You can send ideas, reports and pull requests, without a promise that they go in. What you send comes in under the same
+license.
 
 BMW and iDrive are trademarks of BMW AG. This project is not affiliated with or endorsed by BMW.
 

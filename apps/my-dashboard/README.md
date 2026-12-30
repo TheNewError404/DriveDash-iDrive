@@ -3,7 +3,8 @@
 
 # DriveDash for NBT Classic
 
-A second instrument panel for a BMW 435i F32 (N55, DME MEVD17.2). Open **Vehicle information → DriveDash**.
+A second instrument panel for BMWs with an iDrive 4 (NBT Classic). Open **Vehicle information → DriveDash**. It is developed
+and tested on a 435i F32 (N55, DME MEVD17.2); [other engines](#other-engines) lists what the rest can show.
 
 ![DriveDash, drawn by panel/preview.py](../../docs/images/my-dashboard.png)
 
@@ -244,6 +245,24 @@ ignition come more often, the gearbox, the battery and the fuel quality wait.
 One by one, boost comes about twice a second, the mixture every three, rail and oil pressure every six. The
 alarms then come that much later, and a short pull can be over before they do.
 
+**Track mode**, a box in **DriveDash settings** that is empty from the start, changes the turns at full load once more:
+the mixture, the rail pressure and the oil pressure come sooner, and with them their alarms. The DME does not answer
+faster, so the room comes from the ignition angles, the slope, the wastegate and the temperatures of the intake air and
+the exhaust. The boost target and the superknock counters do not get slower. Below full load nothing changes.
+
+| Seconds between two reads at full load, usual → track mode | Three values | Two values |
+|---|---|---|
+| AFR | 1.0 → 0.6 | 1.4 → 1.1 |
+| Rail pressure | 1.9 → 1.0 | 2.9 → 1.7 |
+| Oil pressure | 2.7 → 1.7 | 4.1 → 3.0 |
+| Boost target | 1.4 → 1.1 | 2.1 → 1.9 |
+| One superknock counter | 2.5 → 2.1 | 3.7 → 3.7 |
+| Wastegate | 2.7 → 2.9 | 4.1 → 5.2 |
+| Slope | 3.8 → 5.5 | 5.8 → 9.7 |
+| A round of the ignition | 2.4 → 3.6 | 3.6 → 4.8 |
+
+These are simulated, with a reply every 200 ms.
+
 When nothing answers, the reader waits 5 s and tries again, after six times 20 s. When the
 link itself is lost, a new reader starts about a minute later. Boost and oil pressure are shown above ambient pressure. A
 value that the DME has never given and refuses as unknown three times while it answers others is left out until the
@@ -294,6 +313,7 @@ Not seen yet:
 - the question for the engine's number, and writing the drives;
 - three values in one request;
 - the targets and the wastegate at full load;
+- the track mode;
 - that a lower wastegate number means more closed: it follows from the end positions that the DME has learned;
 - the limits of the alarms, as no fault has tested them;
 - how exact the slope is, how fast it follows the road and what a hard pull does to it;

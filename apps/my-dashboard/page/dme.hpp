@@ -19,9 +19,10 @@ public:
 
     // every page tick: asks for more, with what matters at full load first, and takes the newest record; behind
     // another page the reader may take its time
-    void tick(uint64_t now, bool load, Demand demand) {
+    void tick(uint64_t now, dme::Pace pace, Demand demand) {
         now_ = now;
-        const int more = (load ? dme::want_load : 0) + (demand == demand_rest ? dme::want_rest : 0);
+        static const int wants[] = {0, dme::want_load, dme::want_load + dme::want_track};
+        const int more = wants[pace] + (demand == demand_rest ? dme::want_rest : 0);
         ask(now, dme::want_shown + more);
         take();
     }

@@ -7,8 +7,11 @@
 #include <string.h>
 
 namespace dme {
-// what the page writes after its clock: it goes on, at full load, and behind another page, where time matters less
-enum Want { want_shown = 0, want_load = 1, want_rest = 2 };
+// what the page writes after its clock: it goes on, at full load, behind another page, where time matters less, and
+// at full load with the track mode chosen
+enum Want { want_shown = 0, want_load = 1, want_rest = 2, want_track = 4 };
+// what the turns of the values go by
+enum Pace { pace_usual, pace_load, pace_track };
 
 // absolute pressures in hPa, temperatures in Celsius, rail in bar, lambda in thousandths, fuel in 256ths, wastegate in
 // percent open, battery in millivolts, angles in tenths of a degree, knock a count, slope in tenths of a percent uphill
