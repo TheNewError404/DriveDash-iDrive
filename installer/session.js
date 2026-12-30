@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // what the window shows and what its buttons do, one action at a time
 const KEPT_LINES = 400;
+const ACTIONS = ['connect', 'install', 'remove', 'restart', 'drives', 'leave'];
 
 class Session {
-  constructor({ garage, payload, version, changed = () => {} }) {
-    Object.assign(this, { garage, payload, version, changed });
+  constructor({ garage, payload, shelf, version, changed = () => {} }) {
+    Object.assign(this, { garage, payload, shelf, version, changed });
     this.lines = [];
     this.car = null;
     this.shown = { step: 'connect', busy: null, error: null, same: null, dash: null, progress: null, change: null };
@@ -28,7 +29,7 @@ class Session {
   // an error ends the action and is shown; it never ends the program
   async run(name, values = {}) {
     if (name === 'cancel') return this.search?.abort();
-    if (!['connect', 'install', 'remove', 'restart', 'leave'].includes(name)) throw new Error('Unknown action.');
+    if (!ACTIONS.includes(name)) throw new Error('Unknown action.');
     if (this.shown.busy) throw new Error('Something is still running.');
     this.show({ busy: name, error: null, progress: null });
     try {
@@ -109,6 +110,10 @@ class Session {
     const car = this.connected();
     await car.remove();
     this.show({ dash: await car.state(), change: 'removed' });
+  }
+
+  async drives() {
+    await this.connected().drives(this.shelf, progress => this.show({ progress }));
   }
 
   async restart() {

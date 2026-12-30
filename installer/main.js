@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // the program: one window, and the car behind it
-const { BrowserWindow, Menu, app, ipcMain, shell } = require('electron');
-const { existsSync, readFileSync } = require('node:fs');
+const { BrowserWindow, Menu, app, dialog, ipcMain, shell } = require('electron');
+const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const { dirname, join, resolve } = require('node:path');
 const { garage } = require('./car');
+const { COLUMNS } = require('./drives/columns');
+const { driveTable, timesTable } = require('./drives/csv');
+const { Shelf } = require('./drives/shelf');
 const { Session } = require('./session');
 
 const ROOT = join(__dirname, '..');
@@ -16,11 +19,14 @@ const ELECTRON = join(RUNTIME, app.isPackaged ? 'LICENSE.electron.txt' : 'LICENS
 const REPO = 'https://github.com/TheNewError404/DriveDash-iDrive';
 const OWN = `Copyright (C) 2026 Luca - TheNewError404\n${REPO}\n\n` +
   'Free to use, change and share for any noncommercial purpose, without any warranty.';
+// another folder can be named with --drives=FOLDER
+const shelf = new Shelf(app.commandLine.getSwitchValue('drives') || join(app.getPath('documents'), 'DriveDash'));
 let window;
 
 const session = new Session({
   garage: garage(),
   payload: action => action(PAYLOAD),
+  shelf,
   version: app.getVersion(),
   changed: () => { if (window && !window.isDestroyed()) window.webContents.send('view', session.view()); },
 });
@@ -58,6 +64,19 @@ function open() {
   window.loadFile(join(__dirname, 'window/index.html'));
 }
 
+// a drive, an alarm or the best times as a file for a spreadsheet, where the user wants it
+async function save(id) {
+  const locale = app.getSystemLocale();
+  const drive = id === 'times' ? null : shelf.open(id);
+  const text = drive ? driveTable(drive, locale) : timesTable(shelf.list().times, locale);
+  const name = drive ? `${drive.cause ?? 'Drive'} ${drive.title ?? ''}`.trim().replaceAll(':', '-') : 'Best times';
+  const { canceled, filePath } = await dialog.showSaveDialog(window, {
+    defaultPath: join(app.getPath('documents'), `DriveDash ${name}.csv`),
+    filters: [{ name: 'CSV', extensions: ['csv'] }],
+  });
+  if (!canceled) writeFileSync(filePath, text);
+}
+
 // only the page of this window is answered
 const handle = (name, action) => ipcMain.handle(name, (event, ...values) => {
   if (event.senderFrame !== window.webContents.mainFrame) throw new Error('Not this window.');
@@ -68,6 +87,10 @@ function start() {
   Menu.setApplicationMenu(null);
   handle('view', () => session.view());
   handle('run', (name, values) => session.run(String(name), values));
+  handle('drives', () => shelf.list());
+  handle('drive', id => ({ ...shelf.open(id), columns: COLUMNS }));
+  handle('save', save);
+  handle('folder', () => shell.openPath(shelf.folder));
   handle('licenses', () => ({ text: licenses(), more: existsSync(CHROMIUM) }));
   handle('repo', () => shell.openExternal(REPO));
   handle('chromium', () => shell.openPath(CHROMIUM));

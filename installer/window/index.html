@@ -6,9 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
 <title>DriveDash Installer</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="drives.css">
 <script src="window.js" defer></script>
+<script src="plot.js" defer></script>
+<script src="groups.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="drives.js" defer></script>
 </head>
-<body data-step="connect">
+<body data-step="connect" data-page="install">
 <header>
   <p class="name"><img src="mark.svg" alt=""><span><b>Drive</b>Dash</span></p>
   <ol class="steps" aria-label="Steps">
@@ -16,9 +21,10 @@
     <li data-for="ready">Install</li>
     <li data-for="restarting">Restart</li>
   </ol>
+  <button id="install">Back to the car</button>
 </header>
 
-<main>
+<main class="installer">
   <div class="work">
     <section data-step="connect">
       <h1>Connect the car</h1>
@@ -40,6 +46,7 @@
         <div class="buttons">
           <button class="main">Connect</button>
           <button type="button" id="cancel" hidden>Stop</button>
+          <button type="button" id="drives">Drives on this PC</button>
         </div>
       </form>
     </section>
@@ -49,11 +56,12 @@
       <p id="software" class="mark"></p>
       <p id="next" class="lead"></p>
       <div id="agree">
-        <p>Made on a 435i with the N55 engine. On another engine, values can be missing or wrong.</p>
+        <p>Made and tried on a 435i with the N55 engine. It knows other engines too, but on them values can be missing or wrong.</p>
         <label class="tick"><input id="accepted" type="checkbox"><span>I install it at my own risk</span></label>
       </div>
       <div class="buttons">
         <button class="main" id="act"></button>
+        <button id="fetch">Get the drives</button>
         <button id="remove">Remove</button>
         <button id="leave">Disconnect</button>
       </div>
@@ -72,6 +80,35 @@
     <p id="error" role="alert" hidden></p>
   </div>
   <div class="picture"><img src="dashboard.webp" alt="DriveDash under full load"></div>
+</main>
+
+<main class="shelf">
+  <aside>
+    <nav id="list" aria-label="Drives"></nav>
+    <button id="folder">Open the folder</button>
+  </aside>
+  <div class="sheet">
+    <p id="trouble" role="alert" hidden></p>
+    <div id="none">
+      <h1>No drives yet</h1>
+      <p>DriveDash writes down your drives while it runs. Connect the car, then press Get the drives.</p>
+    </div>
+    <div id="one" hidden>
+      <div class="title">
+        <h1 id="which"></h1>
+        <p id="engine"></p>
+        <button id="save">Save as CSV</button>
+      </div>
+      <div id="numbers"></div>
+      <div id="tools">
+        <div id="groups" role="group" aria-label="Values"></div>
+        <button id="whole" hidden>Whole drive</button>
+        <button id="table" class="tab" aria-pressed="false">Table</button>
+      </div>
+      <div id="charts" tabindex="0" role="group" aria-label="Charts, arrow keys move the cursor"></div>
+      <div id="best"></div>
+    </div>
+  </div>
 </main>
 
 <footer>

@@ -3,6 +3,7 @@
 const contents = require('../apps/my-dashboard/installer/contents');
 const { unpack } = require('../apps/my-dashboard/installer/pack');
 const { Dash } = require('./car/dash');
+const { fetchDrives } = require('./car/drives');
 const { restart } = require('./car/gateway');
 const { Line } = require('./car/line');
 const { ownAddresses, search } = require('./car/search');
@@ -57,6 +58,10 @@ class Car {
 
   remove() {
     return this.dash.remove();
+  }
+
+  drives(shelf, progress) {
+    return fetchDrives(this.dash, shelf, progress);
   }
 
   restart() {

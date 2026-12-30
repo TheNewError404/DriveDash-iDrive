@@ -1,6 +1,6 @@
 {
   "name": "drivedash-idrive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "BMW iDrive dashboard with live engine data for the original NBT head unit",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
@@ -52,6 +52,7 @@
       "installer/window/*",
       "apps/my-dashboard/installer/*.js",
       "installer/car/*.js",
+      "installer/drives/*.js",
       "!**/*.node",
       "!**/pagent.exe"
     ],

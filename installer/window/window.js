@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // draws what the installer says and sends back what is pressed
 const at = id => document.getElementById(id);
-// the iDrive picks its address while it starts, and a call in that time can spoil it
-const QUIET_S = 90;
+const QUIET_S = 90;  // the iDrive picks its address while it starts, and a call in that time can spoil it
 const ORDER = ['connect', 'ready', 'restarting'];
 let view = {};
 let restartedAt = 0;
@@ -36,7 +35,7 @@ function next({ dash, change }) {
       text: 'The last install or start did not finish. Install it again.' };
   }
   return { title: 'DriveDash is on the car', act: 'install', there: true,
-    text: 'Install it again to update it. Your best times stay.' };
+    text: 'Install it again to update it: best times and drives stay. Remove deletes them from the car.' };
 }
 
 function drawReady() {
@@ -50,7 +49,7 @@ function drawReady() {
   at('act').textContent = act === 'restart' ? 'Restart iDrive' : there ? 'Install again' : 'Install';
   at('act').dataset.act = act;
   at('act').disabled = Boolean(view.busy) || (act === 'install' && !at('accepted').checked);
-  at('remove').hidden = !there;
+  at('remove').hidden = at('fetch').hidden = !there;
 }
 
 function drawRestart() {
@@ -66,13 +65,14 @@ function drawRestart() {
 // how far it is, from 0 to 1, or nothing when that is not known
 function part({ progress }) {
   if (progress?.checked) return progress.checked / progress.total;
-  return progress?.step === 'copy' ? progress.copied / progress.total : null;
+  return progress?.total ? progress.copied / progress.total : null;
 }
 
 function doing({ busy, progress }) {
   if (busy === 'connect') return progress?.checked ? 'Searching the whole network' : 'Looking for the iDrive';
   if (busy === 'restart') return 'Sending the restart';
   if (busy === 'remove') return 'Turning it off';
+  if (busy === 'drives') return 'Copying the drives to this PC';
   return progress?.step === 'copy' ? `Copying, file ${progress.copied} of ${progress.total}` : 'Checking the iDrive';
 }
 
@@ -139,8 +139,7 @@ at('licenses').addEventListener('click', async () => {
   const { text, more } = await window.drivedash.licenses();
   read('Licenses', text, more);
 });
-at('repo').addEventListener('click', () => window.drivedash.repo());
-at('chromium').addEventListener('click', () => window.drivedash.chromium());
+for (const name of ['repo', 'chromium']) at(name).addEventListener('click', () => window.drivedash[name]());
 at('close').addEventListener('click', () => at('lines').close());
 at('copy').addEventListener('click', () => {
   navigator.clipboard.writeText(document.querySelector('#lines pre').textContent);
