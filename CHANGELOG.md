@@ -4,6 +4,10 @@
 
 - Head-up display: a bar for the engine speed, the gear, and the turns of Google Maps while Android Auto guides, with a
   box in the settings to turn it off. It stays off on a car whose head-up display is missing or of another size
+- Drives: the car keeps the last eight, and the installer copies them to the PC, shows them as charts and saves them as
+  CSV, with the best times of Chrono and the seconds around each alarm
+- Other engines: the reader asks the engine control unit which one it is and reads only what that one has. Known are the
+  N55, S55, N20, N13, B38, B48, N63TU, S63TU, N47 and N57; only the N55 was tried on a car
 
 ## 0.1.0 - 2026-12-29
 

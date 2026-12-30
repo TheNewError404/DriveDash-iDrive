@@ -56,6 +56,30 @@ The address of this page stands on the iDrive too, under **OPTION**, above **Dri
 A value that is missing shows a dash, never a guess. The [app's README](apps/my-dashboard/README.md) lists where every
 value comes from.
 
+### Your drives on the PC
+
+DriveDash writes down each drive on the car. The installer copies them to the PC and shows speed, boost against its
+target, mixture, ignition and temperatures on one line of time: point at a moment to read it, drag to look closer.
+
+![A whole drive in the installer](docs/images/installer-drives.png)
+
+| Boost against its target, a closer look | Power, torque and the forces on the car |
+|---|---|
+| ![The boost of a drive against its target](docs/images/installer-turbo.png) | ![The power of a drive](docs/images/installer-power.png) |
+
+| Temperatures | The same drive as a table |
+|---|---|
+| ![The temperatures of a drive](docs/images/installer-temperatures.png) | ![A drive as a table](docs/images/installer-table.png) |
+
+| The best times of Chrono | The seconds around an alarm |
+|---|---|
+| ![The best times](docs/images/installer-times.png) | ![The seconds around an alarm](docs/images/installer-alarm.png) |
+
+**Save as CSV** makes a table for Excel, with names, units and the signs of your country. The best times of Chrono and
+the seconds around each alarm are there too. A drive holds no position and nothing leaves your PC.
+
+*The drive, the times and the alarm in these pictures are invented.*
+
 ## What has been seen on the car
 
 | Part | State |
@@ -63,7 +87,8 @@ value comes from.
 | Dashboard, its values and reading while another page is shown | driven with |
 | Chrono: its pictures and the detection of runs | driven with |
 | Alarms | no real fault has tested them |
-| Installer for Windows | driven with |
+| Writing down the drives, and other engines than the N55 | tried on a PC only |
+| Installer for Windows | driven with; its page of the drives was tried with a simulated car only |
 
 ## Coming later
 
@@ -85,15 +110,27 @@ value comes from.
 | Coding | `REMOTE_HMI` turned on in HU_NBT; without it iDrive loads no app. Leave `TERMINAL_UI` as it is: [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) reports black screens after coding it |
 
 **Other BMWs with the same head unit:** engine and road speed, torque, gear, oil and coolant temperature come from iDrive
-itself and should work there too, but nobody has tried it. The other values are read from the DME with identifiers that
-belong to this engine. On another one they can be missing or **mean something else**, so do not trust them there before
-they are adapted, in [`values.hpp`](apps/my-dashboard/reader/values.hpp). NBT Evo, CIC, EntryNav and later
-generations are not supported.
+itself. For the rest DriveDash asks which engine it is on and reads only what that one has:
+
+| Engine | Expected | Tried |
+|---|---|---|
+| N55 (35i) | everything | **yes, on one car** |
+| N55, the first ones | boost, mixture, fuel rail, intake and exhaust temperatures, battery | no |
+| S55 (M3, M4) | everything but RON | no |
+| N20, N26 (20i, 28i) | everything | no |
+| N13 (16i, 18i) | everything but RON and wastegate | no |
+| B38, B48 | everything but the ignition | no |
+| N63TU, S63TU (50i, M5, M6) | boost, oil, mixture, fuel rail and temperatures | no |
+| N47, N57 diesels | boost and its target, temperatures and battery | no |
+
+On an engine that is not in this list the engine's own values show dashes instead of wrong numbers. If you try one of
+them, an issue with what you saw helps everybody. The colours and the shift lights are those of the N55. NBT Evo, CIC,
+EntryNav and later generations are not supported.
 
 ## What it does to the car
 
-- It adds one folder with the app to the head unit. Removing the app deletes it, with your best times and the event
-  register.
+- It adds one folder with the app to the head unit. Removing the app deletes it, with your best times, your drives and
+  the event register: press **Get the drives** first.
 - It asks the engine control unit for values with read requests, one at a time.
 - With the head-up display on, it sends pictures to the instrument cluster, which shows them and keeps nothing.
 - **It writes nothing to any control unit:** no coding, no setting, and no fault is cleared.
@@ -101,7 +138,9 @@ generations are not supported.
 
 ## Install
 
-1. Download `DriveDash-Installer-0.1.0.exe` from the releases of this repository and start it. It is one file and
+![The installer, before it connects to the car](docs/images/installer-connect.png)
+
+1. Download `DriveDash-Installer-0.2.0.exe` from the releases of this repository and start it. It is one file and
    installs nothing on the PC. Windows may show a blue "Windows protected your PC" screen, because the program is new
    and not signed. If you downloaded it from this page, press **More info**, then **Run anyway**.
 2. Turn the ignition on, connect the ENET cable, type the root password of your iDrive and press **Connect**.
@@ -110,7 +149,10 @@ generations are not supported.
    menu the next time. Nothing is broken: install it again and wait the two minutes.
 5. Open **Vehicle information**, then **DriveDash**, and leave it on the screen for 30 seconds.
 
-The iDrive needs SSH access before this; the installer does not unlock it. When your iDrive has other software than the
+![The installer when DriveDash is on the car](docs/images/installer-done.png)
+
+The iDrive needs SSH access before this, and the installer does not unlock it; the manager of
+[myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) can. When your iDrive has other software than the
 car DriveDash was made on, the installer says so and asks before it goes on, and it stops
 when that software lacks something DriveDash needs.
 

@@ -121,6 +121,21 @@ A shortened example:
   `2026-12-24 15:10:03  DME 4436 out of its range, raw=65535`
 - Date and time are the head unit's own.
 
+## The drives
+
+While the engine runs, `nbt_dash` writes a row every half second: the page's line about the car, then the values read
+from the engine. The installer copies the drives to the PC, shows them as charts and saves them as a table for a
+spreadsheet.
+
+- They are in the app's folder as `drive-0.csv` to `drive-7.csv`, 2 MB each, about two and a half hours. A stop of ten
+  minutes or a full file begins the next one, and the oldest makes room. Rows go to the disk every ten seconds, and
+  nothing is written while less than 64 MB are free. **Uninstalling the app deletes them.**
+- A drive has its date, the name of the engine and no position: neither the GPS nor the VIN is read.
+- The numbers are the raw ones of the car's line and of `dme_record.hpp`; `installer/drives/columns.js` gives them
+  their names and units. A value that was missing leaves its cell empty.
+- It begins when the dashboard does: at once while its page is shown, and about a minute after the head unit's start
+  behind other pages.
+
 ## Reading behind other pages
 
 With the engine running the dashboard goes on while another page or Android Auto is shown: the maxima, the superknocks
@@ -200,7 +215,7 @@ tunnel. After a reply that did not come the pause is 150 ms until the reader res
 | `5889` | Lambda before the catalyst, `FFFF` while the sensor is off | / 4096 |
 | `5816` | Lambda the DME asks for at the sensor | / 4096 |
 | `5853` | Battery voltage | × 0.001 V |
-| `4A49`, `4A4E`, `4A4C`, `4A4F`, `4A4A`, `4A4D` | Ignition angle of the cylinders 1 to 6 | signed × 0.1° |
+| `4A49`, `4A4A`, `4A4C`, `4A4D`, `4A4E`, `4A4F` | Ignition angle by the place in the firing order, 1-5-3-6-2-4 | signed × 0.1° |
 | `5776` | Learned fuel quality: 0 is RON 98, 256 would be RON 91 | count |
 | `480D` | Slope of the road, estimated by the DME | 64° − × 0.05 |
 | `4B10`–`4B15`, `4B20`–`4B22` | Superknock counters, shown as the Super knock count | count |
@@ -233,6 +248,39 @@ value that the DME has never given and refuses as unknown three times while it a
 reader restarts. One that is out of its range shows a dash and is asked again in its turn, so it comes back by itself.
 The reader runs while the page is shown or reads in the background, and shares the tunnel lock of the other apps.
 
+### Other engines
+
+The reader first asks the DME which one it is (`F150`) and then reads only what that one has. The identifiers and their
+scaling come from comparing the control units of the same years; **only the N55 has been tried on a car**.
+
+| `F150` | Engine | What it reads |
+|---|---|---|
+| `0F1910` | N55 | everything, the car DriveDash was made on |
+| `0F13F0` | N55, the first ones | no oil pressure, gearbox oil, RON, wastegate, ignition of single cylinders, super knock, slope |
+| `0F1EA0` | S55 | no RON |
+| `0F2220` | N55 in an Alpina | no oil pressure, wastegate |
+| `0F1810` | N20, N26 | everything, with the retard of four cylinders |
+| `0F17F0` | N13 | no RON, wastegate |
+| `0F1D20`, `0F1D22` | B38, B48 | everything but the ignition |
+| `0F1A10`, `0F1A20` | S63TU, N63TU | the master DME, no RON, wastegate, ignition |
+| `0F1740`, `0F18A0`, `0F1920`, `0F17B0`, `0F17B4`, `0F17B8`, `0F17BC`, `0F1EF0`, `0F1F70`, `0F1F80`, `0F1F90`, `0F1FA0` | N47, N57 diesels | the table below |
+
+| DID of the diesels | Value | Scaling of the raw value |
+|---|---|---|
+| `4841` | Boost pressure, absolute | × 0.09155 hPa, `0F1F..` × 0.15259 |
+| `42C8` | Boost pressure asked for, absolute | × 0.09155 hPa |
+| `4CF0` | Ambient pressure | × 0.03052 hPa |
+| `4843` | Air after the intercooler | × 0.01 − 100 °C |
+| `46F1` | Gearbox oil temperature | − 40 °C |
+| `44F2` | Exhaust before the catalyst | × 0.03128 − 50 °C |
+| `4748`, `4715` | Fuel rail pressure and its target, in the drives only, as the panel ends at 300 bar | × 0.04578 bar |
+| `5242` | Battery voltage | × 0.001 V |
+
+- An engine that is not in the list gets no questions: iDrive's own values go on, the others show dashes, and its number
+  stands in `my-dashboard-reader.log` and in the drives. A report with that number helps to add it.
+- A DME that answers but refuses `F150` three times is read as the N55.
+- The colours, the shift lights and the alarms keep the limits of the N55, in `page/ids.hpp`.
+
 ## What the car has shown
 
 Seen on the car: the reads through the head unit's MOST tunnel with the pause of 100 ms, some 300 replies a minute that
@@ -241,6 +289,7 @@ cluster; the brake; the cold engine reminder; no alarm in normal driving; readin
 
 Not seen yet:
 
+- the question for the engine's number, and writing the drives;
 - three values in one request;
 - the targets and the wastegate at full load;
 - that a lower wastegate number means more closed: it follows from the end positions that the DME has learned;
@@ -297,6 +346,7 @@ and is not included.
 | How Chrono looks | `chrono/scene.hpp`, `chrono/wing.hpp`, `chrono/gauge.hpp`, `chrono/ring.hpp`; its characters `panel/letters.py` |
 | What the head-up display shows | `hud/gauge.py`, `hud/tables.py`, `hud/painter.cpp`, `hud/road.cpp` |
 | How often a value is read | `reader/plan.hpp` |
+| Another engine, and its identifiers | `reader/engines.hpp`, `reader/values.hpp` |
 | A new value | CDS: `page/feeds.hpp` (12 at most, all used) and `page/motion.hpp`. DME: `dme_record.hpp`, `reader/values.hpp`, `reader/plan.hpp`, `page/dme.hpp` and `page/live.hpp`. Then the drawing |
 
 ## Build and install
