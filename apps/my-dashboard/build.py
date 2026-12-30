@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# builds what the installer puts on the head unit: the page's library, its description and images, and nbt_dash
+# builds what the installer puts on the head unit: the page's library, its description and images, and its programs
 import argparse
 import json
 from pathlib import Path
@@ -12,9 +12,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "build/my-dashboard"
-sys.path[:0] = [str(HERE / "panel"), str(ROOT / "tools/build")]
+sys.path[:0] = [str(HERE / "panel"), str(HERE / "hud"), str(ROOT / "tools/build")]
 from layout import Panel
 import letters
+import tables
 from toolchain import Toolchain
 
 NAME = "MyDashboard"
@@ -22,12 +23,14 @@ TITLE = "DriveDash"
 VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
 TEXTS = (TITLE, TITLE, f"{TITLE} settings", "Keep reading behind other pages", "Chrono", "Best runs",
          "Clear the best runs of Chrono",
-         f"{TITLE} {VERSION} by Luca - TheNewError404", "github.com/TheNewError404/DriveDash-iDrive")
+         f"{TITLE} {VERSION} by Luca - TheNewError404", "github.com/TheNewError404/DriveDash-iDrive",
+         "Head-up display")
 LANGUAGES = "de", "en-UK", "en-US", "es-ES", "es-US", "fr-CA", "fr-FR", "it", "pt", "pl", "ru"
 PAGE = [HERE / "page/entry.cpp", *sorted((ROOT / "platform/hmi-page").glob("*.cpp"))]
 LINK = sorted((ROOT / "platform/car-link").glob("*.cpp"))
 PROGRAMS = {
     "nbt_dash": [*(HERE / f"reader/{part}.cpp" for part in ("main", "session", "replies", "values", "tunnel")), *LINK],
+    "nbt_hud_solo": [*sorted((HERE / "hud").glob("*.cpp")), *LINK],
 }
 # beyond these iDrive has dropped a page or a part of it, without a word
 MOST_DESCRIPTION, MOST_IMAGES = 100_000, 900_000
@@ -63,7 +66,8 @@ def draw(stage):
 
 
 def compile_all(tools, stage, idrive):
-    (OUT / "letters.inc").write_text(letters.header(), encoding="ascii", newline="\n")
+    for name, module in (("letters", letters), ("hud_tables", tables)):
+        (OUT / f"{name}.inc").write_text(module.header(), encoding="ascii", newline="\n")
     library = stage / f"lib{NAME}.so"
     needed = tools.library(library, PAGE, idrive)
     (stage / "symbols.txt").write_text(tools.symbols(library, needed), encoding="ascii")

@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT / "tools/build"))
 from toolchain import Toolchain
 
 APP = ROOT / "apps/my-dashboard"
-SOURCES = [*sorted((APP / "reader").glob("*.cpp")), APP / "page/entry.cpp",
-           *sorted((ROOT / "platform/hmi-page").glob("*.cpp"))]
+SOURCES = [*sorted((APP / "reader").glob("*.cpp")), APP / "page/entry.cpp", *sorted((APP / "hud").glob("*.cpp")),
+           *sorted((ROOT / "platform/hmi-page").glob("*.cpp")), *sorted((ROOT / "platform/car-link").glob("*.cpp"))]
 
 
 def compiles(tools, source):

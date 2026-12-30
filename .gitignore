@@ -21,6 +21,7 @@ known_hosts
 # Programs built for the head unit
 *.so
 nbt_dash
+nbt_hud_solo
 nbt_sport
 
 # Python and Node
