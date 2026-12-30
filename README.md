@@ -95,6 +95,7 @@ generations are not supported.
 - It adds one folder with the app to the head unit. Removing the app deletes it, with your best times and the event
   register.
 - It asks the engine control unit for values with read requests, one at a time.
+- With the head-up display on, it sends pictures to the instrument cluster, which shows them and keeps nothing.
 - **It writes nothing to any control unit:** no coding, no setting, and no fault is cleared.
 - **Restart iDrive** in the installer sends the head unit the restart request that workshops use.
 
@@ -155,6 +156,7 @@ the car's own data (CDS) --------------------------------------------------> pag
 
 - The **page** (`libMyDashboard.so`) is loaded by iDrive and changes the images on the screen ten times a second.
 - **`nbt_dash`** reads the engine values that iDrive does not know.
+- **`nbt_hud_solo`** sends the pictures of the head-up display to the instrument cluster.
 
 ```
 apps/my-dashboard/    the app, under its internal name
@@ -162,6 +164,7 @@ apps/my-dashboard/    the app, under its internal name
   chrono/             the timer and the pictures it draws on the head unit
   panel/              the drawing in Python: images, places, colours, previews
   reader/             the program that asks the engine control unit
+  hud/                the program that draws in the head-up display
   installer/          what an installer needs to know about the app
 installer/            the installer for Windows
 platform/             shared code for iDrive pages and the MOST network

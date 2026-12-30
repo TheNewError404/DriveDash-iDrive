@@ -258,6 +258,19 @@ first texts and the first replies. A line **given up** names an identifier that 
 reader's log also has the number of replies and values, the most values in one reply, how long the replies took and the
 pause. Lines with **probe** follow a few of the car's own values whose meaning is not known yet.
 
+## The head-up display
+
+**Not tried on the car in this form yet.** `nbt_hud_solo` draws a bar for the engine speed and the gear in the factory
+head-up display, and the next turn while Google Maps guides in Android Auto. The speed and the warnings stay the car's own.
+
+- It starts with the head unit, and the bar comes on once the engine runs. It gives way to BMW's own navigation.
+- The instrument cluster draws; the program sends it pictures over the MOST network and waits for each answer. It stores
+  nothing there. At the first silence or fault it clears its picture and does not start again until you tick the box.
+- Before the first picture it asks the cluster for the size of the drawing area. Without that area, or with another size,
+  it draws nothing and turns itself off. Only the head-up display of the car in the main README has been seen so far.
+- **OPTION**, **DriveDash settings**, **Head-up display** turns it off and on. An update keeps the choice.
+- Its notes are in `hud-solo.txt` in the app's folder.
+
 ## Changing the dashboard
 
 See the result on the PC first, without a car or the QNX toolchain (Python with Pillow):
@@ -282,6 +295,7 @@ and is not included.
 | When a value changes colour | `page/draw.hpp`, `page/numbers.hpp`, `page/ignition.hpp` and their copy for the PC, `panel/rules.py` and `panel/cells.py` |
 | When Chrono starts, what it times and what counts | `chrono/starter.hpp`, `chrono/spans.hpp`, `chrono/verdict.hpp` |
 | How Chrono looks | `chrono/scene.hpp`, `chrono/wing.hpp`, `chrono/gauge.hpp`, `chrono/ring.hpp`; its characters `panel/letters.py` |
+| What the head-up display shows | `hud/gauge.py`, `hud/tables.py`, `hud/painter.cpp`, `hud/road.cpp` |
 | How often a value is read | `reader/plan.hpp` |
 | A new value | CDS: `page/feeds.hpp` (12 at most, all used) and `page/motion.hpp`. DME: `dme_record.hpp`, `reader/values.hpp`, `reader/plan.hpp`, `page/dme.hpp` and `page/live.hpp`. Then the drawing |
 
