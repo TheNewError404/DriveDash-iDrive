@@ -135,6 +135,8 @@ spreadsheet.
   their names and units. A value that was missing leaves its cell empty.
 - It begins when the dashboard does: at once while its page is shown, and about a minute after the head unit's start
   behind other pages.
+- **OPTION**, **DriveDash settings**, **Record the drives for the PC** turns it off and on, within a second. An update keeps
+  the choice, and the drives that are there stay.
 
 ## Reading behind other pages
 

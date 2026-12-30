@@ -24,7 +24,7 @@ VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["versi
 TEXTS = (TITLE, TITLE, f"{TITLE} settings", "Keep reading behind other pages", "Chrono", "Best runs",
          "Clear the best runs of Chrono",
          f"{TITLE} {VERSION} by Luca - TheNewError404", "github.com/TheNewError404/DriveDash-iDrive",
-         "Head-up display")
+         "Head-up display", "Record the drives for the PC")
 LANGUAGES = "de", "en-UK", "en-US", "es-ES", "es-US", "fr-CA", "fr-FR", "it", "pt", "pl", "ru"
 PAGE = [HERE / "page/entry.cpp", *sorted((ROOT / "platform/hmi-page").glob("*.cpp"))]
 LINK = sorted((ROOT / "platform/car-link").glob("*.cpp"))

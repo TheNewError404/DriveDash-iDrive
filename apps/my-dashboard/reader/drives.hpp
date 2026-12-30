@@ -22,7 +22,7 @@ public:
         if (now - row_ms_ < row_every_ms) return;
         row_ms_ = now;
         char car[160];
-        if (!car_line(now, car) || atoi(car + 1) < turning_rpm) return flush(now);
+        if (!access(DRIVES_OFF, F_OK) || !car_line(now, car) || atoi(car + 1) < turning_rpm) return flush(now);
         // a stop of ten minutes ends a drive, and so does a full file
         if (slot_ < 0 || now - wrote_ms_ > pause_ms || size() > drive_bytes) begin(now);
         if (slot_ < 0) return;

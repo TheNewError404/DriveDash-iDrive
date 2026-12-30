@@ -15,6 +15,7 @@
       <raAction id="54"/>
       <raAction id="58"/>
       <raAction id="66"/>
+      <raAction id="98"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
@@ -29,6 +30,8 @@
       <raBoolModel id="59"/>
       <raBoolModel id="67"/>
       <textIdModel id="68" textId="10" preinst="false"/>
+      <raBoolModel id="99"/>
+      <textIdModel id="97" textId="11" preinst="false"/>
       <textIdModel id="61" textId="7" preinst="false"/>
       <textIdModel id="93" textId="8" preinst="false"/>
       <textIdModel id="94" textId="9" preinst="false"/>
@@ -60,6 +63,7 @@
         <components>
           <checkbox id="102" action="23" model="24" textModel="27" text="Keep reading behind other pages"/>
           <checkbox id="69" action="66" model="67" textModel="68" text="Head-up display"/>
+          <checkbox id="100" action="98" model="99" textModel="97" text="Record the drives for the PC"/>
           <checkbox id="60" action="58" model="59" textModel="61" text="Clear the best runs of Chrono"/>
           <label id="95" model="93"><properties><property id="2" value="false"/></properties></label>
           <label id="96" model="94"><properties><property id="2" value="false"/></properties></label>

@@ -4,6 +4,7 @@
 #define APPS_MY_DASHBOARD_PAGE_DASHBOARD_HPP
 #include "apps/my-dashboard/page/background.hpp"
 #include "apps/my-dashboard/page/draw.hpp"
+#include "apps/my-dashboard/page/drive_switch.hpp"
 #include "apps/my-dashboard/page/further.hpp"
 #include "apps/my-dashboard/page/hud_switch.hpp"
 #include "apps/my-dashboard/page/probe.hpp"
@@ -68,6 +69,7 @@ public:
     void attach(hmi::Page& page) {
         background_.attach(page);
         hud_.attach(page);
+        drives_.attach(page);
         further_.attach(page);
     }
     void close() { further_.close(); }
@@ -76,11 +78,13 @@ public:
     void refresh() {
         background_.refresh();
         hud_.refresh();
+        drives_.refresh();
         further_.refresh();
     }
     void boxes(bmw::PluginApp& page) {
         background_.show(page);
         hud_.show(page);
+        drives_.show(page);
         further_.boxes(page);
     }
     // the flag button, outside the page's lock
@@ -121,6 +125,7 @@ private:
     Probe probe_;
     Background background_;
     HudSwitch hud_;
+    DriveSwitch drives_;
     Further further_;
     uint64_t since_;  // the first tick of this visit
     bool blink_;
