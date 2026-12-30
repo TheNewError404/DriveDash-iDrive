@@ -2,18 +2,18 @@
 // DriveDash's folder on the head unit: what is in it, copying it there and deleting it
 // the head unit has few commands and no rmdir, so only those that are known to work on it are used
 
-// other installers for this head unit take the same folder, so two never write together
-// our mark has a fixed name: a later start of the program takes over what a lost connection left
-const BUSY = '/fs/ram3/mynbt-manager.lock';
-const MINE = BUSY + '/drivedash';
+const { alone } = require('./alone');
+const { stopDrawing } = require('./drawing');
+
 const REMOVED = 'removed';
 const RAM_REMOVED = '/fs/ram3/drivedash-removed';
 const RESTART_FIRST = 'Restart the iDrive first, then connect again.';
 
 class Dash {
   constructor(line, contents, log) {
-    Object.assign(this, { line, log }, contents);
-    const names = [this.entry, this.armed, ...this.files, ...this.starts, ...this.kept, ...this.old, REMOVED];
+    Object.assign(this, { line, log, patience: 1000 }, contents);
+    const names = [this.entry, this.armed, ...this.files, ...this.starts, ...this.kept, ...this.old,
+      ...this.switches, ...this.marks, REMOVED];
     this.known = new Set(names.flatMap(name => [name, name + '.tmp']));
   }
 
@@ -45,18 +45,8 @@ class Dash {
     if (code !== 0) this.log('The iDrive has no sync command');
   }
 
-  // the folder is this program's while the action runs; what an earlier lost connection left of ours is taken over
-  async alone(action) {
-    const { code } = await this.line.ask(`mkdir '${BUSY}' && touch '${MINE}'`);
-    if (code !== 0 && !await this.there(MINE)) {
-      throw new Error('Another installer is working on this iDrive. If there is none, restart the iDrive.');
-    }
-    try {
-      return await action();
-    } finally {
-      const { code } = await this.line.ask(`rm -r '${BUSY}'`, { seconds: 10 }).catch(() => ({}));
-      if (code !== 0) this.log('The iDrive stays reserved for this program until its next restart');
-    }
+  alone(action) {
+    return alone(this, action);
   }
 
   // installed is also a copy cut short, which has files but no entry
@@ -99,7 +89,8 @@ class Dash {
     return this.alone(async () => {
       if (await this.there(RAM_REMOVED)) throw new Error(RESTART_FIRST);
       await this.line.must(`mkdir -p '${this.folder}' && chmod 0755 '${this.folder}'`);
-      await this.delete([this.armed, this.entry, ...this.old, REMOVED]);
+      await stopDrawing(this.line, this.drawing, this.log, this.patience);
+      await this.delete([this.armed, this.entry, ...this.old, ...this.switches, ...this.marks, REMOVED]);
       const order = [...this.files, this.entry];
       copied(0, order.length);
       for (const [index, name] of order.entries()) {
@@ -107,7 +98,7 @@ class Dash {
         copied(index + 1, order.length);
       }
       await this.delete(this.starts.flatMap(name => [name, name + '.tmp']));
-      await this.copy(this.armed, Buffer.from('1\n'));
+      for (const name of [...this.switches, this.armed]) await this.copy(name, Buffer.from('1\n'));
       await this.flush();
       this.log('DriveDash is installed');
     });
@@ -117,6 +108,7 @@ class Dash {
   remove() {
     return this.alone(async () => {
       if (!(await this.list()).size) return;
+      await stopDrawing(this.line, this.drawing, this.log, this.patience);
       await this.line.must(`touch '${RAM_REMOVED}'`);
       await this.delete([this.armed, this.entry]);
       await this.line.must('touch ' + this.at(REMOVED));

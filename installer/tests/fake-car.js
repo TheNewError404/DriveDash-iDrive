@@ -28,6 +28,8 @@ class Unit {
   constructor(folder) {
     this.folder = folder;
     this.said = [];
+    this.running = new Set();
+    this.stubborn = false;
     for (const path of ['/fs/ram3', '/opt/hmi/lib', '/var/opt/hmi/data/rw']) {
       fs.mkdirSync(this.path(path), { recursive: true });
     }
@@ -53,12 +55,18 @@ class Unit {
       case 'mv': return void fs.renameSync(here, this.path(second)) ?? '';
       case 'chmod 0644': case 'chmod 0755': return void fs.accessSync(here) ?? '';
       case 'cksum': return `${cksum(fs.readFileSync(here))} ${fs.statSync(here).size} ${path}\n`;
+      case 'slay -f': return void (this.stubborn || this.running.delete(path)) ?? '';
       default: throw new Error('This car does not know ' + verb);
     }
   }
 
   run(command, input = Buffer.alloc(0)) {
     this.said.push(command);
+    const [, first, rest] = /^pidin ar \| grep '\[(\w)\](\w+)'$/.exec(command) ?? [];
+    if (first) {
+      const there = this.running.has(first + rest);
+      return { code: there ? 0 : 1, out: Buffer.from(there ? `  123 /x/${first + rest}\n` : ''), bad: '' };
+    }
     let out = Buffer.alloc(0);
     try {
       for (const part of command.split(' && ')) {
@@ -75,6 +83,7 @@ class Unit {
 
   // a restart empties the memory
   restart() {
+    this.running.clear();
     fs.rmSync(this.path('/fs/ram3'), { recursive: true });
     fs.mkdirSync(this.path('/fs/ram3'));
   }

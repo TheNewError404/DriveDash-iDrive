@@ -2,68 +2,25 @@
 // what the installer does on the car: copying, removing and restarting, on a folder of this PC
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const contents = require('../../apps/my-dashboard/installer/contents');
-const { pack } = require('../../apps/my-dashboard/installer/pack');
-const { garage } = require('../car');
-const { Unit } = require('./fake-car');
-
-const ALL = [...contents.files, contents.entry].sort();
-const APP = 'libAppFramework.A.so';
-
-// the smallest library that offers one function
-function library(name) {
-  const data = Buffer.alloc(200);
-  data.writeUInt32BE(0x7F454C46);
-  data.writeUInt16LE(3, 18);
-  data.writeUInt32LE(52, 32);
-  data.writeUInt16LE(2, 48);
-  [[56, 11], [68, 132], [72, 16], [76, 1], [108, 150]].forEach(([at, value]) => data.writeUInt32LE(value, at));
-  data.writeUInt32LE(1, 132);
-  data.writeUInt16LE(1, 146);
-  data.write(name + '\0', 151);
-  return data;
-}
-
-async function setup(t, { needs = 'draw', restart = async () => {} } = {}) {
-  const root = fs.mkdtempSync(join(tmpdir(), 'drivedash-'));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const built = join(root, 'built'), payload = join(root, 'payload');
-  fs.mkdirSync(built);
-  for (const name of ALL) fs.writeFileSync(join(built, name), 'new ' + name);
-  fs.writeFileSync(join(built, 'symbols.txt'), `libc.so.3 open\n${APP} ${needs}\n`);
-  pack(built, payload);
-  const unit = new Unit(join(root, 'unit'));
-  fs.writeFileSync(unit.path('/opt/hmi/lib/' + APP), library('draw'));
-  const line = {
-    local: '127.0.0.1', close() {},
-    ask: async (command, { input } = {}) => unit.run(command, input),
-    async must(command, options) {
-      const { code, out, bad } = await this.ask(command, options);
-      if (code) throw new Error(command + ' ' + bad);
-      return out;
-    },
-  };
-  const car = await garage({ open: async () => line, restart: async () => { await restart(); unit.restart(); } })
-    .connect({ host: '127.0.0.1', port: 22, password: '' }, () => {});
-  const home = unit.path(contents.folder);
-  return { car, home, line, payload, unit, install: () => car.install(payload, () => {}) };
-}
+const { ALL, setup } = require('./setup');
 
 test('copies all its files, and an update keeps what the driver has there', async t => {
   const { car, home, install, unit } = await setup(t);
   assert.equal((await car.state()).installed, false);
   await install();
-  assert.deepEqual(fs.readdirSync(home).sort(), [...ALL, 'armed'].sort());
+  assert.deepEqual(fs.readdirSync(home).sort(), [...ALL, 'armed', ...contents.switches].sort());
   for (const name of ALL) assert.equal(fs.readFileSync(join(home, name), 'utf8'), 'new ' + name);
   const runs = unit.said.filter(one => one.startsWith('chmod 0755')).join();
   for (const name of contents.programs) assert.ok(runs.includes(`/${name}.tmp'`));
-  for (const name of [...contents.kept, ...contents.starts, ...contents.old]) fs.writeFileSync(join(home, name), name);
+  for (const name of [...contents.kept, ...contents.starts, ...contents.old, ...contents.marks]) {
+    fs.writeFileSync(join(home, name), name);
+  }
   assert.equal((await car.state()).flags.disabled, true);
   await install();
-  assert.deepEqual(fs.readdirSync(home).sort(), [...ALL, 'armed', ...contents.kept].sort());
+  assert.deepEqual(fs.readdirSync(home).sort(), [...ALL, 'armed', ...contents.switches, ...contents.kept].sort());
   assert.deepEqual(fs.readdirSync(unit.path('/fs/ram3')), []);
 });
 
@@ -80,6 +37,20 @@ test('a removal turns the page off now and deletes its files after the restart',
   assert.deepEqual([(await car.state()).installed, fs.existsSync(home)], [false, false]);
   await install();
   assert.equal((await car.state()).flags.armed, true);
+});
+
+test('the program in the head-up display ends before anything is changed', async t => {
+  const { car, home, install, unit } = await setup(t);
+  car.dash.patience = 1;
+  unit.running.add(contents.drawing);
+  await install();
+  assert.equal(unit.running.size, 0);
+  assert.ok(unit.said.findIndex(one => one.startsWith('slay')) < unit.said.findIndex(one => one.startsWith('cat >')));
+  unit.running.add(contents.drawing);
+  unit.stubborn = true;
+  await assert.rejects(install(), /does not turn off/);
+  await assert.rejects(car.remove(), /does not turn off/);
+  assert.ok(fs.existsSync(join(home, contents.entry)));
 });
 
 test('files of others are left alone', async t => {
