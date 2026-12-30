@@ -13,7 +13,13 @@ test('folder, log, and every file that is kept', () => {
   assert.ok(own.includes(`"${folder}"`));
   assert.ok(read('ram_files.h').includes(`"${pageLog}"`));
   assert.deepEqual([...own.matchAll(/DASH_HOME "\/([^"/]+)"/g)].map(found => found[1]).sort(),
-    [...kept.filter(name => name !== 'hud-solo.txt'), drawing, ...switches].sort());
+    [...kept.filter(name => name !== 'hud-solo.txt' && !name.startsWith('drive-')), drawing, ...switches].sort());
+});
+
+test('a file for each drive that the car keeps', () => {
+  const drives = read('drive_files.h');
+  assert.ok(drives.includes('DASH_HOME "/drive-%d.csv"'));
+  assert.equal(kept.filter(name => /^drive-\d\.csv$/.test(name)).length, Number(/drive_slots = (\d+)/.exec(drives)[1]));
 });
 
 test('the names that the head-up display program uses', () => {

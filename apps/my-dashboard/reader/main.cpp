@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // nbt_dash: reads the engine values that the car's CDS does not give, while the dashboard wants them
+#include "apps/my-dashboard/reader/drives.hpp"
 #include "apps/my-dashboard/reader/journal.hpp"
 #include "apps/my-dashboard/reader/log.hpp"
 #include "apps/my-dashboard/reader/ram.hpp"
@@ -12,6 +13,7 @@ enum { idle_ms = 10000, instance_wait_ms = 1000, look_ms = 200, farewell_ms = 50
 
 volatile sig_atomic_t stopping = 0;
 Journal journal;
+Drives drives;
 
 void stop(int) { stopping = 1; }
 
@@ -95,9 +97,11 @@ Status run(Tunnel& tunnel) {
             const Status status = tunnel.poll(want, record, event);
             log.report(event, status, now);
             if (status != ok) return status;
+            if (event.engine) drives.engine(*event.engine, event.index);
             if (event.fresh && !publish(record)) return local_error;
         }
         journal.poll(now);
+        drives.tick(now, record);
         if (!want.wanted && now - asked >= idle_ms) return ok;
         usleep(!want.wanted ? 25000 : want.rest && !want.load ? 50000 : 10000);
     }
@@ -116,6 +120,7 @@ void keep_journal() {
         if (rest && others_ask(now)) return;
         if (now - started >= (rest ? rest_journal_ms : shown_journal_ms)) return;
         journal.poll(now);
+        drives.tick(now, Record());
         usleep(100000);
     }
 }
@@ -136,6 +141,7 @@ int main(int argc, char**) {
     if (status != ok) keep_journal();
     stopping = 1;
     journal.store();
+    drives.flush(clock_ms());
     // the MOST library keeps callbacks until the process ends
     _exit(status);
 }

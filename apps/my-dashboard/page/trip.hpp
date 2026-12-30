@@ -7,6 +7,7 @@
 #include "apps/my-dashboard/page/knock.hpp"
 #include "apps/my-dashboard/page/live.hpp"
 #include "apps/my-dashboard/page/motion.hpp"
+#include "apps/my-dashboard/page/share.hpp"
 
 namespace dash {
 class Trip {
@@ -36,6 +37,7 @@ public:
         alarms.track(live, judged, knock.track(counted), dme, now_);
         const Value events = counted.valid ? Value(knock.events()) : Value();
         events_.track(Moment(now_, live, motion, events), judged, alarms.active(now_));
+        share(now_, live, motion);
         return judged;
     }
 

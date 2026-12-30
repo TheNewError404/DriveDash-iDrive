@@ -23,5 +23,6 @@ module.exports = {
   starts: ['attempt', 'disabled', 'proven', 'active', 'displayed'],
   // the driver's own: an update keeps them, a removal deletes them
   kept: ['events.txt', 'events-old.txt', 'chrono.txt', 'background-off', 'background-trial', 'background-proven',
-    'hud-off', 'hud-solo.txt', 'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off'],
+    'hud-off', 'hud-solo.txt', 'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off',
+    ...Array.from({ length: 8 }, (_, slot) => `drive-${slot}.csv`)],
 };

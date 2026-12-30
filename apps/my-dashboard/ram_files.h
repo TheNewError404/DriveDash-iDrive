@@ -19,4 +19,7 @@
                         "/fs/ram3/trip-and-fuel-want", "/fs/ram3/acceleration-timer-want"
 // a strange moment on its way from the page to the event register
 #define RAM_DME_EVENT "/fs/ram3/my-dashboard-event"
+// what the car does, for a program that draws in the head-up display or keeps the drive: page/share.hpp writes it, and
+// it stays when the page stops, so a line older than a second and a half is no reading
+#define RAM_HUD_FEED "/fs/ram3/my-dashboard-hud"
 #endif
