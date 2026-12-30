@@ -33,6 +33,7 @@ link.stop();
 - After a `down` the library waits for the server and `up` comes again by itself.
 - `stop` takes at most 3 seconds. When it returns `false` the library did not let go; the program should then exit.
 - `send` carries at most 4004 bytes.
+- Set `in_parts` for a piece of something longer, such as a picture, and `report` for a status that nobody asked for.
 
 ## Files
 

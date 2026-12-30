@@ -12,11 +12,13 @@ namespace car {
 typedef std::vector<uint8_t> Bytes;
 
 struct Message {
-    Message() : to(0), from(0), block(0), instance(0), function(0), operation(0), tag(0), at_ms(0) {}
+    Message() : to(0), from(0), block(0), instance(0), function(0), operation(0), in_parts(false), report(false),
+                tag(0), at_ms(0) {}
     uint16_t to, from;
     uint8_t block, instance;
     uint16_t function;
     uint8_t operation;
+    bool in_parts, report;  // on sending: longer than one message on the network may be, and a status
     uint32_t tag;     // the server's return tag; 0 on sending means this client
     long long at_ms;  // arrival, monotonic clock
     Bytes data;

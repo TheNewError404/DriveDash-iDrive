@@ -120,7 +120,12 @@ void testSending() {
     CHECK(b.size() == 38 && b[0] == 7 && b[8] == 1);
     CHECK(readMessage(&b[4], b.size() - 4, f) == notice && f.variant == 1 && f.message.to == m.to);
     CHECK(f.message.from == m.from && f.message.function == m.function && f.message.tag == 7);
-    CHECK(f.message.data == m.data);
+    CHECK(f.message.data == m.data && f.transmission == 0);
+    m.in_parts = true;
+    CHECK(writeMessage(7, m)[4] == 1 && writeMessage(7, m)[8] == 1);
+    m.in_parts = false;
+    m.report = true;
+    CHECK(writeMessage(7, m)[4] == 0 && writeMessage(7, m)[8] == 2);
 }
 
 }

@@ -103,8 +103,8 @@ Bytes writeControls(uint32_t client, const std::vector<uint16_t>& keys) {
 Bytes writeMessage(uint32_t client, const Message& m) {
     Bytes out;
     put(out, client, 4);
-    put(out, 0, 4);
-    put(out, variant_control, 4);
+    put(out, m.in_parts ? transmission_segmented : 0, 4);
+    put(out, m.report ? variant_info : variant_control, 4);
     put(out, 0, 4);
     put(out, m.to, 2);
     put(out, m.from, 2);
