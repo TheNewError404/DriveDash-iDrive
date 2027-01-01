@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 0.2.0 - 2027-01-01
 
 - Head-up display: a bar for the engine speed, the gear, and the turns of Google Maps while Android Auto guides, with a
   box in the settings to turn it off. It stays off on a car whose head-up display is missing or of another size
