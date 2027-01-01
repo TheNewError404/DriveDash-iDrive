@@ -3,6 +3,7 @@
 #ifndef APPS_MY_DASHBOARD_READER_DRIVES_HPP
 #define APPS_MY_DASHBOARD_READER_DRIVES_HPP
 #include "apps/my-dashboard/drive_files.h"
+#include "apps/my-dashboard/reader/drive_name.hpp"
 #include "apps/my-dashboard/reader/engines.hpp"
 #include "apps/my-dashboard/reader/feed.hpp"
 #include <sys/statvfs.h>
@@ -10,13 +11,13 @@
 namespace dme {
 class Drives {
 public:
-    Drives() : engine_(), slot_(-1), start_ms_(0), row_ms_(0), wrote_ms_(0), used_(0), name_(0), resting_(false) {}
+    Drives() : engine_(), slot_(-1), start_ms_(0), row_ms_(0), wrote_ms_(0), used_(0), named_(false), resting_(false) {}
 
     // its name can come a moment after the drive began; an engine that is not known shows its number
     void engine(const Engine& engine, unsigned index) {
         if (engine.kind == unknown) snprintf(engine_, sizeof engine_, "%06X", index & 0xFFFFFF);
         else if (index) snprintf(engine_, sizeof engine_, "%s", engine.name);
-        if (name_) write_name();
+        named_ = false;
     }
     void tick(long long now, const Record& dme) {
         if (now - row_ms_ < row_every_ms) return;
@@ -38,15 +39,14 @@ public:
         const bool written = fd >= 0 && write_whole(fd, text_, used_);
         if (fd >= 0) close(fd);
         if (!written) fprintf(stderr, "nbt_dash drive not kept, errno=%d\n", errno);
+        if (!named_) named_ = name_drive(path, engine_);
         used_ = 0;
-        name_ = 0;
         wrote_ms_ = now;
         remember();
     }
 
 private:
-    enum { row_every_ms = 500, batch_ms = 10000, pause_ms = 600000, turning_rpm = 400, widest = 256,
-           name_width = 12 };
+    enum { row_every_ms = 500, batch_ms = 10000, pause_ms = 600000, turning_rpm = 400, widest = 256 };
 
     static const char* file(int slot, char (&path)[96]) {
         snprintf(path, sizeof path, DRIVE_FILE, slot);
@@ -85,16 +85,9 @@ private:
         const time_t wall = time(0);
         struct tm at;
         if (localtime_r(&wall, &at) && at.tm_year > 120) strftime(date, sizeof date, "%Y-%m-%d %H:%M:%S", &at);
-        used_ = snprintf(text_, sizeof text_, "DriveDash drive 1,%s,", date);
-        name_ = text_ + used_;
-        memset(name_, ' ', name_width);
-        used_ += name_width;
-        used_ += snprintf(text_ + used_, sizeof text_ - used_, "\n" DRIVE_COLUMNS "\n");
-        write_name();
+        used_ = snprintf(text_, sizeof text_, "DriveDash drive 1,%s,%-12s\n" DRIVE_COLUMNS "\n", date, "");
+        named_ = false;
     }
-
-    // its place in the first line has a fixed width, with spaces after a short name
-    void write_name() { memcpy(name_, engine_, strlen(engine_)); }
 
     static int oldest() {
         int found = 0;
@@ -133,7 +126,7 @@ private:
     long long start_ms_, row_ms_, wrote_ms_;
     char text_[8192];     // the rows since the last write
     unsigned used_;
-    char* name_;          // the place of the engine in the first line, while that is not written yet
+    bool named_;          // the engine stands in the first line
     bool resting_;        // the disk was full
 };
 }

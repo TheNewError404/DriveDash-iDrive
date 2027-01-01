@@ -235,11 +235,12 @@ a time. So while such an app is on the screen, DriveDash steps aside and lets it
 | Chrono, but without the slope of the road a run does not count as a best | the gearbox, intake air and exhaust temperatures |
 | the recording of engine speed, gear, road speed, torque, oil and coolant temperature | the recording of all these: the drive has a gap there |
 
-There is nothing to press. Once you leave that app, DriveDash reads everything again by itself: after some ten seconds, or
-two minutes after an app that reads faults. Open the DriveDash page and it goes first.
+There is nothing to press. Once you leave that app, DriveDash reads everything again by itself, mostly within a minute, or
+some two minutes after an app that reads faults. Open the DriveDash page and it goes first. If you go from DriveDash
+straight to such an app, the whole recording can stop for up to a minute, then it goes on as above.
 
 If an app from somebody else still shows no values, open **OPTION**, **DriveDash settings** and untick **Keep reading behind
-other pages**.
+other pages**. Chrono and the recording then work only while the DriveDash page is open.
 
 ## Will it run on my BMW?
 

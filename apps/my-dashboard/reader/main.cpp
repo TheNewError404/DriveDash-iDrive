@@ -134,7 +134,7 @@ int main(int argc, char**) {
     if (argc != 1) return usage;
     if (!prepare()) return local_error;
     if (!only_copy()) return locked;
-    if (!take_tunnel()) return ok;
+    if (!take_tunnel()) return drives.flush(clock_ms()), ok;
     static Tunnel tunnel;
     const Status status = run(tunnel);
     unlink(RAM_DME_VALUES);

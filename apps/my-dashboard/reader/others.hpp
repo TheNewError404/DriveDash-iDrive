@@ -27,18 +27,20 @@ inline bool of_another_app(const char* name) {
 }
 
 // a fault reader has no clock there, but its progress file is new while it waits or reads; the driver then looks at the
-// list for a while before a fault is cleared, and that does not wait for the tunnel
-inline bool reads_faults() {
-    enum { recent_s = 120 };
+// list for a while before a fault is cleared, and that does not wait for the tunnel: the file goes away just before
+inline bool reads_faults(long long now) {
+    enum { recent_s = 120, gone_ms = 10000 };
+    static long long seen_ms = 0;
     struct stat about;
-    if (stat(RAM_OTHER_FAULTS, &about)) return false;
+    if (stat(RAM_OTHER_FAULTS, &about)) return seen_ms && now - seen_ms < gone_ms;
     const long long age = (long long)time(0) - about.st_mtime;
-    return age < recent_s && age > -recent_s;
+    seen_ms = age < recent_s && age > -recent_s ? now : 0;
+    return seen_ms;
 }
 
 // whether the page of another app is shown and needs the tunnel
 inline bool others_ask(long long now) {
-    if (reads_faults()) return true;
+    if (reads_faults(now)) return true;
     DIR* const folder = opendir(RAM_FOLDER);
     if (!folder) return false;
     bool found = false;
