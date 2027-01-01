@@ -30,9 +30,13 @@ async function setup(t, { needs = 'draw', restart = async () => {} } = {}) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const built = join(root, 'built'), payload = join(root, 'payload');
   fs.mkdirSync(built);
-  for (const name of ALL) fs.writeFileSync(join(built, name), 'new ' + name);
-  fs.writeFileSync(join(built, 'symbols.txt'), `libc.so.3 open\n${APP} ${needs}\n`);
-  pack(built, payload);
+  const from = Object.fromEntries(contents.units.map(units => [units, join(built, units)]));
+  for (const [units, folder] of Object.entries(from)) {
+    fs.mkdirSync(folder);
+    for (const name of ALL) fs.writeFileSync(join(folder, name), (units === 'us' ? 'mph ' : 'new ') + name);
+    fs.writeFileSync(join(folder, 'symbols.txt'), `libc.so.3 open\n${APP} ${needs}\n`);
+  }
+  pack(from, payload);
   const unit = new Unit(join(root, 'unit'));
   fs.writeFileSync(unit.path('/opt/hmi/lib/' + APP), library('draw'));
   const line = {
@@ -47,7 +51,7 @@ async function setup(t, { needs = 'draw', restart = async () => {} } = {}) {
   const car = await garage({ open: async () => line, restart: async () => { await restart(); unit.restart(); } })
     .connect({ host: '127.0.0.1', port: 22, password: '' }, () => {});
   const home = unit.path(contents.folder);
-  return { car, home, line, payload, unit, install: () => car.install(payload, () => {}) };
+  return { car, home, line, payload, unit, install: units => car.install(payload, () => {}, units) };
 }
 
 module.exports = { ALL, setup };

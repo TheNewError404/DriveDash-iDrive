@@ -8,6 +8,8 @@
   CSV, with the best times of Chrono and the seconds around each alarm; a box in the settings turns the writing off
 - Track mode: a box in the settings, off from the start, for more frequent readings of the mixture, the rail and the
   oil pressure at full load. Its name stands between the gear and the boost while it is on
+- US units: mph, °F, psi and lb-ft on the dashboard, in Chrono and for the drives on the PC, chosen in the installer.
+  Chrono has intervals of its own in mph, with the brakings in feet, and keeps their best times apart
 - Other engines: the reader asks the engine control unit which one it is and reads only what that one has. Known are the
   N55, S55, N20, N13, B38, B48, N63TU, S63TU, N47 and N57; only the N55 was tried on a car
 

@@ -92,7 +92,7 @@ private:
         const int left = brake ? 553 : 1;
         const Palette t = palette(brake);
         const float wide = pen.text(left, 30, brake ? "Brake" : "Pull", n34, ink);
-        pen.text(left + wide + 9, 30, "km/h", n26, grey);
+        pen.text(left + wide + 9, 30, speed_unit, n26, grey);
         pen.shine(4);
         for (int r = 0; r < pulls; ++r)
             for (int k = 0; k < rows[r].lit[0]; ++k)
@@ -105,7 +105,8 @@ private:
                 const float base = 92 + r * 70;
                 const char* value = rows[r].values[c].text;
                 if (!c) pen.text(left, base, rows[r].span.text, n36, *value ? unsigned(ink) : unsigned(faint));
-                if (*value) pen.figure(x, base, value, b46, brake ? "m" : "s", n26, c ? unsigned(white) : t.bright);
+                const unsigned shade = c ? unsigned(white) : t.bright;
+                if (*value) pen.figure(x, base, value, b46, brake ? way_unit : "s", n26, shade);
                 else pen.number(x + Pen::number_wide(b46, "-"), base, "-", b46, faint);
                 for (int k = 0; k < squares; ++k) {
                     const float share = root((k + 1) / 8.0f);

@@ -26,9 +26,10 @@ const make = (name, className = '', text = '') => {
 };
 
 // the lines of one lane, from the values of a drive
-function linesOf(keys, values) {
+function linesOf(keys, { values, columns }) {
   return keys.map((key, at) => ({ key, list: values[key], bar: key === 'brake',
-    ink: key.endsWith('_target') ? 'target' : INKS[at], tight: TIGHT.includes(key), least: LEAST[key] ?? 1 }));
+    ink: key.endsWith('_target') ? 'target' : INKS[at], tight: TIGHT.includes(key), 
+    least: (LEAST[key] ?? 1) * (columns[key][3] ?? 1) }));
 }
 
 function textOf({ columns }, key, value) {

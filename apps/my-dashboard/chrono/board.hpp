@@ -51,7 +51,7 @@ private:
 
     void centre(Centre& c, const Watch& w, const Moment& m) const {
         c.mode = w.live();
-        c.speed = number(m.kmh);
+        c.speed = number(speed_shown(m.kmh));
         c.slope = m.slope;
         if (c.mode != idle) return run(c, w, m);
         c.along = along_;
@@ -69,20 +69,20 @@ private:
         c.lit = lit > ring_segments ? int(ring_segments) : lit;
         c.gap_color = white;
         if (gap.known) {
-            const Word much = pull ? Word().fixed(gap.value, 100, 1) : Word().fixed(gap.value, 10, 0);
+            const Word much = pull ? Word().fixed(gap.value, 100, 1) : way(gap.value);
             const bool behind = gap.value > 0 && strcmp(much.text, "0.0") && strcmp(much.text, "0");
             c.lead = Word("vs best");
             c.gap = Word(behind ? "+" : "").add(much.text);
-            c.gap_unit = Word(pull ? "s" : "m");
+            c.gap_unit = Word(pull ? "s" : way_unit);
             c.gap_color = behind ? amber : green;
         } else {
             c.lead = Word("from");
-            c.gap = number(r.from);
-            c.gap_unit = Word("km/h");
+            c.gap = number(speed_shown(r.from));
+            c.gap_unit = Word(speed_unit);
         }
-        c.value = pull ? Word().fixed(r.length, 100, 1) : Word().fixed(r.length, 10, 0);
-        c.unit = Word(pull ? "s" : "m");
-        c.below = pull ? number(m.hp) : Word().fixed(r.time, 100, 1);
+        c.value = pull ? Word().fixed(r.length, 100, 1) : way(r.length);
+        c.unit = Word(pull ? "s" : way_unit);
+        c.below = pull ? number(power_shown(m.hp)) : Word().fixed(r.time, 100, 1);
         c.below_unit = Word(pull ? "hp" : "s");
     }
 

@@ -12,7 +12,7 @@ public:
     void draw() {
         if (now_.mode == idle) force();
         else Ring(pen_, now_).draw();
-        pen_.figure(page_middle, 40, now_.speed.text, b54, "km/h", n30, white, centred);
+        pen_.figure(page_middle, 40, now_.speed.text, b54, speed_unit, n30, white, centred);
         if (now_.slope != none)
             draw_slope(pen_, page_middle, 390, now_.slope, b46, now_.slope > 15 || now_.slope < -15);
     }

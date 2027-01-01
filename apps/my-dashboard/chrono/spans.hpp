@@ -1,25 +1,14 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// the intervals that Chrono times, what it needs to know at every tick, and short texts without the C library's printf
+// what Chrono needs to know at every tick, and short texts without the C library's printf
 #ifndef APPS_MY_DASHBOARD_CHRONO_SPANS_HPP
 #define APPS_MY_DASHBOARD_CHRONO_SPANS_HPP
+#include "apps/my-dashboard/chrono/units.hpp"
 #include <string.h>
 
 namespace chrono {
-enum { none = -32768 };  // a value that is not known
-enum { pulls = 5, spans = 10 };
 enum Mode { idle, pulling, braking };
 // from a standstill the clock starts after one foot, as on a drag strip
 const double rollout = 0.3048;
-
-struct Span {
-    short from, to;  // km/h; a stop ends at 0
-};
-
-inline const Span& span(int i) {
-    static const Span all[spans] = {{0, 100}, {0, 200}, {60, 100}, {80, 120}, {100, 200},
-                                    {60, 0}, {80, 0}, {100, 0}, {130, 0}, {200, 0}};
-    return all[i];
-}
 
 inline bool stops(int i) { return i >= pulls; }
 

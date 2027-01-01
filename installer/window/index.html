@@ -7,6 +7,7 @@
 <title>DriveDash Installer</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="drives.css">
+<script src="units.js" defer></script>
 <script src="window.js" defer></script>
 <script src="plot.js" defer></script>
 <script src="groups.js" defer></script>
@@ -57,6 +58,11 @@
       <p id="next" class="lead"></p>
       <div id="agree">
         <p>Made and tried on a 435i with the N55 engine. It knows other engines too, but on them values can be missing or wrong.</p>
+        <div class="units" role="group" aria-label="Units on the iDrive">
+          <span>Units</span>
+          <button type="button" class="tab" data-units="metric">km/h, °C, bar</button>
+          <button type="button" class="tab" data-units="us">mph, °F, psi</button>
+        </div>
         <label class="tick"><input id="accepted" type="checkbox"><span>I install it at my own risk</span></label>
       </div>
       <div class="buttons">
@@ -85,6 +91,10 @@
 <main class="shelf">
   <aside>
     <nav id="list" aria-label="Drives"></nav>
+    <div class="units" role="group" aria-label="Units of the drives">
+      <button class="tab" data-units="metric">Metric</button>
+      <button class="tab" data-units="us">US</button>
+    </div>
     <button id="folder">Open the folder</button>
   </aside>
   <div class="sheet">

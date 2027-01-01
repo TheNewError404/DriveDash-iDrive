@@ -10,6 +10,7 @@ const { driveTable, timesTable } = require('../drives/csv');
 const { alarms, parse, summary } = require('../drives/drive');
 const { Shelf } = require('../drives/shelf');
 const { times } = require('../drives/times');
+const { inUnits } = require('../drives/units');
 const example = require('./example');
 const { setup } = require('./setup');
 
@@ -70,6 +71,17 @@ test('a table for the spreadsheet of each country', () => {
   assert.equal(driveTable(drive, 'en-US'), '\ufeffTime (s),Gear,Battery (V)\r\n0.0,P,14.1\r\n0.5,1,\r\n');
   assert.equal(driveTable(drive, 'it-IT'), '\ufeffTime (s);Gear;Battery (V)\r\n0,0;P;14,1\r\n0,5;1;\r\n');
   assert.match(timesTable(times(example.times()), 'de-DE'), /100–0 km\/h;m;36,2;36,8;\r\n/);
+});
+
+test('best times in miles have their own intervals, feet and a file of their own', t => {
+  const text = example.times('DriveDash Chrono 1 mph'), list = times(text);
+  assert.deepEqual([list[0].name, list[0].unit, list[0].best[0]], ['0–60 mph', 's', 4.71]);
+  assert.deepEqual([list[7].name, list[7].unit], ['70–0 mph', 'ft']);
+  near(list[7].best[0], 118.77, 0.01);
+  const kept = shelf(t);
+  kept.keepTimes(text);
+  kept.keepTimes(example.times());
+  assert.deepEqual(kept.list().times.map(({ name }) => name).slice(3, 5), ['100–0 km/h', '0–60 mph']);
 });
 
 test('the PC keeps every drive once and every alarm for good', t => {

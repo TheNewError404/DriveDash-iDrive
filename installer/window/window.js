@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // draws what the installer says and sends back what is pressed
+/* global units */
 const at = id => document.getElementById(id);
 const QUIET_S = 90;  // the iDrive picks its address while it starts, and a call in that time can spoil it
 const ORDER = ['connect', 'ready', 'restarting'];
@@ -7,6 +8,7 @@ let view = {};
 let restartedAt = 0;
 
 const run = (name, values = {}) => window.drivedash.run(name, values);
+const install = more => run('install', { accepted: at('accepted').checked, units: units.now, ...more });
 
 // the same sheet shows the details of this run and the licenses
 function read(title, text, more = false) {
@@ -123,13 +125,10 @@ at('cancel').addEventListener('click', () => run('cancel'));
 at('accepted').addEventListener('change', drawReady);
 at('act').addEventListener('click', () => {
   if (at('act').dataset.act === 'restart') run('restart');
-  else if (view.same) run('install', { accepted: at('accepted').checked });
+  else if (view.same) install();
   else at('other').showModal();
 });
-at('anyway').addEventListener('click', () => {
-  at('other').close();
-  run('install', { accepted: at('accepted').checked, otherSoftware: true });
-});
+at('anyway').addEventListener('click', () => { at('other').close(); install({ otherSoftware: true }); });
 at('back').addEventListener('click', () => at('other').close());
 at('remove').addEventListener('click', () => run('remove'));
 at('leave').addEventListener('click', () => run('leave'));

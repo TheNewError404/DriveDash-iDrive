@@ -53,11 +53,11 @@ private:
         if (!start.found && pull_ && !s.from) {
             if (from_rest()) start = trace_->beyond(begin_, rollout);
         } else if (!start.found) {
-            start = trace_->passed(begin_, s.from, pull_);
+            start = trace_->passed(begin_, from_kmh(i), pull_);
         }
         if (!start.found) return;
         if (pull_) {
-            over = trace_->passed(start.ms, s.to, true);
+            over = trace_->passed(start.ms, to_kmh(i), true);
         } else if (now.kmh == 0) {
             over.found = true;
             over.ms = now.ms;
@@ -94,7 +94,7 @@ private:
         run.best = short(result.before);
         run.fresh = result.fresh;
         run.time = short(seconds * 100 + 0.5);
-        const double fast = span(i).from / 3.6;
+        const double fast = from_kmh(i) / 3.6;
         if (!pull_) run.peak = short(fast * fast / (2 * 9.807 * metres) * 100 + 0.5);
     }
 
@@ -102,7 +102,7 @@ private:
     void sample(int i, short* curve) const {
         const Span& s = span(i);
         for (int k = 0; k <= steps; ++k) {
-            const float kmh = s.from + float(s.to - s.from) * k / steps;
+            const float kmh = from_kmh(i) + (to_kmh(i) - from_kmh(i)) * k / steps;
             // after the rollout the car has some speed already
             const bool gone = !s.from && kmh <= trace_->speed_at(unsigned(marks_[i].ms));
             const Mark at = gone ? Mark() : trace_->passed(marks_[i].ms, kmh, pull_);
@@ -118,8 +118,8 @@ private:
     bool ahead(int i) const {
         const Span& s = span(i);
         if (done_[i]) return false;
-        if (!pull_) return began_ >= s.from + stop_lead;
-        return s.from ? began_ <= s.from : from_rest();
+        if (!pull_) return began_ >= from_kmh(i) + stop_lead;
+        return s.from ? began_ <= from_kmh(i) : from_rest();
     }
 
     void compare(const Spot& now, unsigned ms, const Book& book) {
@@ -128,8 +128,7 @@ private:
             if (ahead(i) && (target_ < 0 || nearer(i, target_))) target_ = i;
         if (target_ < 0 || !marks_[target_].found || (finished_ && ms - finished_ < stay_ms)) return;
         const Line& l = book.line(target_);
-        const Span& s = span(target_);
-        const float part = (now.kmh - s.from) / (s.to - s.from) * steps;
+        const float from = from_kmh(target_), part = (now.kmh - from) / (to_kmh(target_) - from) * steps;
         const int k = int(part);
         if (!l.best[0] || part < 0 || k >= steps || l.curve[k] < 0 || l.curve[k + 1] < 0) return;
         const float best = l.curve[k] + (l.curve[k + 1] - l.curve[k]) * (part - k);

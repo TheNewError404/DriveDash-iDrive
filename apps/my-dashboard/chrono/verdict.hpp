@@ -10,7 +10,7 @@ enum { pull_lead = 10, stop_lead = 5, slope_limit = 15 };
 
 // began: the speed at the start of the run
 inline Verdict judge(int i, float began, int slope) {
-    const float from = span(i).from;
+    const float from = from_kmh(i);
     const bool pull = !stops(i);
     if (from > 0 && (pull ? from - began < pull_lead : began - from < stop_lead)) return short_lead;
     if (slope == none) return no_slope;

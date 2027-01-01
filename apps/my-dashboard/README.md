@@ -76,6 +76,8 @@ the best one at the same speed.
   brake is pressed. Timed are 0-100, 0-200, 60-100, 80-120 and 100-200 km/h, all that the pull covers.
 - **Braking:** begins with 0.45 g for 0.2 s, at any speed. Measured are the metres of 60-0, 80-0, 100-0, 130-0 and
   200-0 km/h. It counts to a standstill only: letting the pedal go, or rolling with less than 0.15 g, ends it.
+- In US units the intervals are 0-60, 0-100, 50-70, 60-100 and 60-130 mph, and 40-0, 60-0, 70-0, 80-0 and 100-0 mph in
+  feet. They are timed on their own, not converted, and their best are in `chrono-us.txt`.
 - The three best of each interval are kept in `chrono.txt`, over restarts and updates, and Chrono's **flag** button shows
   them. **Uninstalling the app deletes it.**
 - A run is shown always, but is one of the best only if it is fair: a run-up of at least 10 km/h under full throttle (5
@@ -195,7 +197,8 @@ meanwhile.
 
 iDrive's car data server (CDS) delivers engine speed, road speed, torque, coolant and oil temperature, the gear,
 the accelerator, the brake contact and the G sensor. Power is computed: torque × rpm / 7024. The **hp**
-are metric ones (CV, PS), 1.4% more than the same power in British or American horsepower.
+are metric ones (CV, PS), 1.4% more than the same power in British or American horsepower, which the page in US units
+shows.
 
 The gear comes from `driving.gear`: 1 is N, 2 reverse, 3 park and 5 to 12 the gears 1 to 8, as community projects
 report it for other BMWs.

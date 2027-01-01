@@ -32,8 +32,8 @@ DriveDash runs on the car's own head unit, as a page under **Vehicle information
   <tr>
     <td width="44%"><a href="#chrono"><img src="docs/images/part-chrono.png" alt="Chrono after a pull and a braking"></a></td>
     <td><b><a href="#chrono">Chrono</a></b><br>
-    Put your foot down and the clock starts by itself. 0–100, 80–120, 100–200 km/h and your braking distances,
-    with the curve of each run, the G forces and your three best.</td>
+    Put your foot down and the clock starts by itself. 0–100, 80–120, 100–200 km/h, or 0–60 and 60–130 mph,
+    and your braking distances, with the curve of each run, the G forces and your three best.</td>
   </tr>
   <tr>
     <td width="44%"><a href="#head-up-display"><img src="docs/images/part-hud.png" alt="The head-up display in the evening"></a></td>
@@ -52,6 +52,12 @@ DriveDash runs on the car's own head unit, as a page under **Vehicle information
     <td><b><a href="#track-mode">Track mode</a></b> · new<br>
     For hard driving: at full load it watches the mixture, the fuel rail and the oil pressure more closely, so
     their alarms come sooner.</td>
+  </tr>
+  <tr>
+    <td width="44%"><a href="#us-units"><img src="docs/images/part-us-units.png" alt="The dashboard in mph, °F and psi"></a></td>
+    <td><b><a href="#us-units">US units</a></b> · new<br>
+    mph, °F, psi and lb-ft on every page, and a Chrono that times 0–60 and 60–130. You choose them in the
+    installer.</td>
   </tr>
 </table>
 
@@ -73,12 +79,19 @@ In the evening it turns orange, as the car's own signs do.
   <img src="docs/images/hud-preview.gif" width="640" alt="The head-up display on the way to a motorway exit, by day and in the evening">
 </p>
 
+On the windscreen of my car, with the engine off. The speed is the car's own:
+
+![A real photo of the head-up display on the windscreen: the bar of the engine speed and the gear](docs/images/hud-car.jpg)
+
 The speed and the warnings stay the car's own. A box in the settings turns it off.
 
 > [!IMPORTANT]
 > **The turns need Android Auto installed on the iDrive itself**, as software that runs on the head unit. With an external
 > module, one of the boxes wired between the iDrive and the screen that bring their own Android Auto, DriveDash cannot
-> read the turns. The engine speed and the gear do not depend on it.
+> read the turns.
+>
+> **The engine speed and the gear do not depend on Android Auto.** They work all the same: with an external module, and
+> without any Android Auto.
 
 <details>
 <summary>A motorway exit and a roundabout, side by side</summary>
@@ -129,6 +142,25 @@ you untick the box.
 
 ![A pull in third gear with the track mode on](docs/images/track-mode.gif)
 
+### US units
+
+mph, °F, psi and lb-ft, everywhere:
+
+| Dashboard | Chrono |
+|---|---|
+| ![The dashboard in mph, °F, psi and lb-ft](docs/images/us-dashboard.png) | ![Chrono with a pull from 0 to 60 mph and a braking in feet](docs/images/us-chrono.png) |
+
+**To get them**, choose **mph, °F, psi** beside **Units** in the installer, then press **Install**:
+
+<p align="center">
+  <img src="docs/images/installer-units.png" width="560" alt="The installer with the US units chosen">
+</p>
+
+- **Chrono has intervals of its own:** 0–60, 0–100, 50–70, 60–100 and 60–130 mph, and the feet from 100, 80, 70, 60 and
+  40 mph to a standstill
+- **The drives on the PC** change with one click, and so does their CSV
+- **To change your mind**, choose the other units and install again. Your drives stay, and so do the best times of both
+
 ### More engines
 
 DriveDash now asks the car which engine it has and reads only what that one knows:
@@ -158,7 +190,8 @@ An **alarm** turns the panel red and says what is wrong:
 | ![Values at full load](docs/images/full-load.png) | ![The panel turns red with the alarm's name](docs/images/alarm.png) |
 
 A value that is missing shows a dash, never a guess. The [app's README](apps/my-dashboard/README.md) lists where every
-value comes from. The units are metric: km/h, °C, bar and Nm.
+value comes from. The units are km/h, °C, bar and Nm, or
+[mph, °F, psi and lb-ft](#us-units).
 
 ## Chrono
 
@@ -166,12 +199,16 @@ There is nothing to press. Accelerate hard or brake hard, and Chrono times it by
 
 ![Chrono with a pull and a braking](docs/images/chrono.png)
 
-- **Acceleration:** 0–100, 0–200, 60–100, 80–120 and 100–200 km/h
+- **Acceleration:** 0–100, 0–200, 60–100, 80–120 and 100–200 km/h, or [in mph](#us-units)
 - **Braking:** the metres from 200, 130, 100, 80 and 60 km/h to a standstill
 - **The whole run:** its curve, the peak power, the G forces and the slope of the road
 - **Fair results only:** a run downhill or with a short run-up is shown, but does not count as a best
 
-The three best of each interval stay in the car, and the installer brings them to the PC:
+Press the **flag** button and your three best of each interval are there, with how close they are to each other:
+
+![The best runs of Chrono, after a press on the flag button](docs/images/chrono-best.png)
+
+They stay in the car, and the installer brings them to the PC:
 
 ![The best times of Chrono on the PC](docs/images/installer-times.png)
 
@@ -182,7 +219,7 @@ The three best of each interval stay in the car, and the installer brings them t
 
 </details>
 
-*Pictures with the car around the screen are real photos. The others are made on a PC with example values.*
+*Pictures with the car around the screen, and the one on the windscreen, are real photos. The others are made on a PC with example values.*
 
 ## Will it run on my BMW?
 
@@ -247,7 +284,7 @@ You need a Windows PC, an ENET cable and the root password of your iDrive.
    [latest release](https://github.com/TheNewError404/DriveDash-iDrive/releases/latest) and start it. It is one file and
    installs nothing on the PC.
 2. Turn the ignition on, connect the cable, type the password and press **Connect**.
-3. Tick **I install it at my own risk**, press **Install**, then **Restart iDrive**.
+3. Choose the units, tick **I install it at my own risk**, press **Install**, then **Restart iDrive**.
 4. **Leave the ignition on for two minutes after the restart.**
 5. Open **Vehicle information**, then **DriveDash**, and leave it on the screen for 30 seconds.
 
@@ -261,6 +298,7 @@ You need a Windows PC, an ENET cable and the root password of your iDrive.
 | **You have 0.1.0** | press **Install** over it: your best times stay |
 | **Windows says "Windows protected your PC"** | the program is new and not signed. If you downloaded it from this page, press **More info**, then **Run anyway** |
 | **DriveDash is gone from the menu** | the ignition went off within the two minutes. Nothing is broken: install it again and wait |
+| **You want the other units** | choose them and press **Install again**: your best times and drives stay |
 | **You want to remove it** | press **Remove**, then **Restart iDrive**, and connect once more: that deletes the files |
 
 The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
@@ -276,7 +314,7 @@ The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
 
 ## Coming later
 
-What I am working on. Each part comes out once I have driven with it, and I give no dates.
+What I am working on, without dates.
 
 | Part | What it will do |
 |---|---|
@@ -284,7 +322,6 @@ What I am working on. Each part comes out once I have driven with it, and I give
 | **Engine health** | The six cylinders compared at idle, with their misfires, the water pump, the fuel rail and the mixture |
 | **MHD** | For an N55 flashed with a MHD MultiMap: see which map is in use and change it from the iDrive, with the exhaust flap and the maximum cooling. Off from the start |
 | **Chrono in the head-up display** | The time of a pull, and the gap to your best, while it goes on |
-| **US units** | mph, °F, psi and lb-ft, and intervals such as 0–60 mph |
 
 ## For developers
 
@@ -341,6 +378,9 @@ The pictures of the dashboard need neither a car nor QNX, only Windows and Pytho
 ```sh
 python -B apps/my-dashboard/panel/preview.py
 ```
+
+`build.py` makes the page twice, for metric and for US units. With `DASH_UNITS=us` in the environment the pictures show the
+US ones.
 
 Checks before a commit, after `build.py` has run once:
 

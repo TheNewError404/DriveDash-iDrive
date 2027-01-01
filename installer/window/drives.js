@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // the page of the drives: the list on this PC, the numbers of one drive, its charts and its CSV
-/* global Charts, GROUPS, at, clock, make, plain, run, view */
+/* global Charts, GROUPS, at, clock, make, plain, run, units, view, way */
 const NO_CLOCK = 'Clock not set';
 const charts = new Charts(at('charts'));
 let shelf = { drives: [], alarms: [], times: [] };
@@ -47,15 +47,15 @@ function drawList() {
   const part = (title, entries) => entries.length ? [make('h2', '', title), ...entries] : [];
   at('list').replaceChildren(
     ...part('Drives', shelf.drives.map(({ name, title, seconds, km }) =>
-      entry(name, day(title), `${long(seconds)}, ${km.toFixed(1)} km`))),
+      entry(name, day(title), `${long(seconds)}, ${way(km).join(' ')}`))),
     ...part('Chrono', shelf.times.length ? [entry('times', 'Best times', shelf.times.length + ' intervals')] : []),
     ...part('Alarms', shelf.alarms.map(({ title, cause }, i) => entry(i, calm(cause), day(title)))));
 }
 
-function drawNumbers({ seconds, km, speed, boost, power, oil }) {
-  const tiles = [['Time', long(seconds), ''], ['Distance', km.toFixed(1), 'km'],
-    ['Top speed', fixed(speed, 0), 'km/h'], ['Peak boost', fixed(boost, 2), 'bar'],
-    ['Peak power', fixed(power, 0), 'hp'], ['Hottest oil', fixed(oil, 0), '°C']];
+function drawNumbers(drive) {
+  const most = (name, key) => [name, fixed(drive[key], drive.columns[key][2]), drive.columns[key][1]];
+  const tiles = [['Time', long(drive.seconds), ''], ['Distance', ...way(drive.km)], most('Top speed', 'speed'),
+    most('Peak boost', 'boost'), most('Peak power', 'power'), most('Hottest oil', 'oil')];
   at('numbers').replaceChildren(...tiles.map(([name, value, unit]) => {
     const tile = make('p'), number = make('b', '', value);
     number.append(make('i', '', unit));
@@ -86,7 +86,7 @@ function drawTimesTable() {
 }
 
 async function show(id) {
-  const drive = id === 'times' || id === null ? null : await ask('drive', id);
+  const drive = id === 'times' || id === null ? null : await ask('drive', id, units.now);
   if (id !== 'times' && id !== null && !drive) return;
   open = id;
   drawList();
@@ -130,7 +130,8 @@ at('fetch').addEventListener('click', async () => {
 });
 at('install').addEventListener('click', () => { document.body.dataset.page = 'install'; });
 at('folder').addEventListener('click', () => ask('folder'));
-at('save').addEventListener('click', () => ask('save', open));
+at('save').addEventListener('click', () => ask('save', open, units.now));
+document.addEventListener('units', () => { if (document.body.dataset.page === 'drives') show(open); });
 at('table').addEventListener('click', () => table(!charts.table));
 at('whole').addEventListener('click', () => charts.zoom());
 at('charts').addEventListener('zoom', () => { at('whole').hidden = !charts.range; });

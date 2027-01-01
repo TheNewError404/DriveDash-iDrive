@@ -10,16 +10,17 @@ from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(ROOT / "tools/build")]
 
 from PIL import Image
 
-from ids import IDS
+from both import told
+from ids import IDS, UNITS, US
 from places import kept_beside
 import rules
 from theme import HEIGHT, ORIGIN, PANEL_WIDTH
 
-BUILD = ROOT / "build/my-dashboard"
+BUILD = ROOT / "build/my-dashboard" / ("page-us" if US else "page") / "payload"
 
 
 # the image that each model shows before the page changes it; two parts of the description may not share a number
@@ -79,7 +80,7 @@ def check_settings(tree, state):
 
 # under the boxes: the version with the author, and where the project is
 def check_about(tree, settings):
-    with ZipFile(BUILD / "page/payload/MyDashboard_ALL_Texts.zip") as packed:
+    with ZipFile(BUILD / "MyDashboard_ALL_Texts.zip") as packed:
         texts = [dict(line.split("=", 1) for line in packed.read(name).decode().splitlines())
                  for name in packed.namelist()]
     version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
@@ -154,12 +155,11 @@ def unpack(path):
 
 
 def main():
-    payload = BUILD / "page/payload"
-    images = dict(unpack(payload / "MyDashboard_ALL_Images.zip"))
-    check_layout(payload, images)
+    images = dict(unpack(BUILD / "MyDashboard_ALL_Images.zip"))
+    check_layout(BUILD, images)
     check_selection(images)
-    print(len(images), "images fit the page")
+    print(len(images), "images fit the page,", UNITS)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and told():
     main()

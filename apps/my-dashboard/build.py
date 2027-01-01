@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# builds what the installer puts on the head unit: the page's library, its description and images, and its programs
+# builds what the installer puts on the head unit: the page's library, its description and images, and its programs;
+# the page is made twice, for metric and for US units
 import argparse
 import json
 from pathlib import Path
@@ -13,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "build/my-dashboard"
 sys.path[:0] = [str(HERE / "panel"), str(HERE / "hud"), str(ROOT / "tools/build")]
+from both import told
+from ids import US
 from layout import Panel
 import letters
 import tables
@@ -67,11 +70,14 @@ def draw(stage):
 
 
 def compile_all(tools, stage, idrive):
-    for name, module in (("letters", letters), ("hud_tables", tables)):
-        (OUT / f"{name}.inc").write_text(module.header(), encoding="ascii", newline="\n")
+    (OUT / f"letters{'-us' * US}.inc").write_text(letters.header(), encoding="ascii", newline="\n")
     library = stage / f"lib{NAME}.so"
-    needed = tools.library(library, PAGE, idrive)
+    needed = tools.library(library, PAGE, idrive, *["-DDASH_US"] * US)
     (stage / "symbols.txt").write_text(tools.symbols(library, needed), encoding="ascii")
+    # the programs know no units
+    if US:
+        return
+    (OUT / "hud_tables.inc").write_text(tables.header(), encoding="ascii", newline="\n")
     for name, sources in PROGRAMS.items():
         tools.program(stage / name, sources)
 
@@ -89,7 +95,9 @@ def main():
     options.add_argument("--fw", type=Path, default=ROOT / "local/hmi-libs",
                          help="where the two iDrive libraries of your own head unit are")
     idrive = options.parse_args().fw.resolve()
-    folder = OUT / "page"
+    if not told():
+        return
+    folder = OUT / ("page-us" if US else "page")
     folder.mkdir(parents=True, exist_ok=True)
     # nothing of an earlier build goes before the new one is complete
     with tempfile.TemporaryDirectory() as temp:

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # the image each model shows for a set of values, as page/draw.hpp chooses it; for the preview and the test
-from cells import (HOT, WARN, WHITE, blank, clamp, fives, fixed, hundredths, level, pointed, slope, small, tile,
-                   tone, whole)
-from ids import IDS
+from cells import HOT, WARN, WHITE, blank, clamp, fives, level, pointed, slope, small, tile, tone, whole
+from ids import IDS, US
+import measures
 
 
 # white, then the M colours, then red; cold oil marks the range to stay under, and the shift point makes it flash
@@ -26,27 +26,27 @@ def engine(ids, v):
     red = rpm is not None and rpm >= IDS.rpm_shift
     whole(ids, IDS.model_rpm, IDS.img_large_red if red else IDS.img_large, 4,
           None if rpm is None else (rpm + 5) // 10 * 10)
-    whole(ids, IDS.model_speed, IDS.img_large, 3, clamp(v.get("speed"), 0, 999))
+    whole(ids, IDS.model_speed, IDS.img_large, 3, measures.speed(v.get("speed")))
     ids[IDS.model_gear] = IDS.img_gear + (IDS.gear_blank if maxima else v.get("gear") or IDS.gear_none)
     # the page computes power from torque and rpm; the session maximum is kept by itself, so a picture can give it
     power = v.get("power")
     if power is None and torque is not None and rpm is not None:
         power = torque * rpm // 7024
-    tile(ids, IDS.model_torque, WHITE, clamp(torque, 0, IDS.tens_white_high))
-    tile(ids, IDS.model_power, WHITE, clamp(power, 0, IDS.tens_white_high))
+    tile(ids, IDS.model_torque, WHITE, measures.torque(torque))
+    tile(ids, IDS.model_power, WHITE, measures.power(power))
 
 
 def boost(ids, v):
     value, target, maxima = v.get("boost"), v.get("boost_target"), v.get("maxima")
     is_open = fives(v.get("wastegate"))
     ids[IDS.model_arc] = IDS.img_arc + level(value or 0, IDS.boost_full_mbar, IDS.arc_segments)
-    fixed(ids, IDS.model_boost, IDS.img_boost, 3, hundredths(value))
+    measures.boost(ids, IDS.model_boost, IDS.img_boost, value)
     ids[IDS.model_marker] = IDS.img_marker + (IDS.marker_steps + 1 if maxima or target is None else
                                               level(target, IDS.boost_full_mbar, IDS.marker_steps))
     if maxima:
         blank(ids, IDS.model_boost_target, IDS.img_target, 3)
     else:
-        fixed(ids, IDS.model_boost_target, IDS.img_target, 3, hundredths(target))
+        measures.boost(ids, IDS.model_boost_target, IDS.img_target, target)
     ids[IDS.model_wastegate] = (IDS.img_wastegate_shut + is_open if v.get("flat_out") and not maxima else
                                 small(IDS.img_wastegate, maxima, is_open, 0, IDS.wastegate_steps))
 
@@ -57,20 +57,21 @@ def judged(v, name):
 
 
 def tiles(ids, v):
-    p, maxima = v.get("oil_pressure"), v.get("maxima")
-    pointed(ids, IDS.model_oil_pressure, v.get("oil_low", False), None if p is None else (p + 50) // 100)
+    maxima = v.get("maxima")
+    measures.oil_pressure(ids, v.get("oil_low", False), v.get("oil_pressure"))
     for model, key, cold, warn, hot in (
             (IDS.model_oil, "oil", IDS.oil_cold, IDS.oil_warn, IDS.oil_hot),
             (IDS.model_coolant, "coolant", IDS.coolant_cold, IDS.coolant_warn, IDS.coolant_hot),
             (IDS.model_gearbox, "gearbox", IDS.gearbox_cold, IDS.gearbox_warn, IDS.gearbox_hot),
-            (IDS.model_iat, "iat", -100, IDS.iat_warn, IDS.iat_hot),
-            (IDS.model_exhaust, "exhaust", -100, IDS.exhaust_warn, IDS.exhaust_hot)):
+            (IDS.model_iat, "iat", -100, IDS.iat_warn, IDS.iat_hot)):
         value = v.get(key)
-        # the exhaust model can pass 999 degrees and is shown as 999
-        tile(ids, model, tone(value, cold, warn, hot), clamp(value, -49, 999 if key == "exhaust" else 159))
+        tile(ids, model, tone(value, cold, warn, hot), measures.temperature(value))
+    value = v.get("exhaust")
+    measures.exhaust(ids, tone(value, -100, IDS.exhaust_warn, IDS.exhaust_hot), value)
     color = HOT if judged(v, "starved") else WARN if judged(v, "rail_low") else WHITE
-    tile(ids, IDS.model_rail, color, clamp(v.get("rail"), 0, 999))
-    ids[IDS.model_rail_target] = small(IDS.img_rail_target, maxima, fives(v.get("rail_target")), 0, IDS.rail_steps)
+    measures.rail(ids, color, v.get("rail"))
+    ids[IDS.model_rail_target] = small(IDS.img_rail_target, maxima, measures.rail_target(v.get("rail_target")), 0,
+                                       IDS.rail_steps)
     pointed(ids, IDS.model_afr, judged(v, "lean"), v.get("afr"))
     ids[IDS.model_afr_target] = small(IDS.img_afr, maxima, v.get("afr_target"), IDS.afr_low, IDS.afr_high)
 
@@ -142,6 +143,8 @@ def empty():
                 IDS.model_torque, IDS.model_power, IDS.model_oil, IDS.model_oil_pressure, IDS.model_coolant,
                 IDS.model_gearbox, IDS.model_iat, IDS.model_exhaust, IDS.model_rail, IDS.model_afr))):
         blank(ids, model, base, count)
+    if US:
+        ids[IDS.model_exhaust] = ids[IDS.model_rail] = IDS.img_wide + IDS.wide_blank
     for model, base, low, high in (
             (IDS.model_afr_target, IDS.img_afr, IDS.afr_low, IDS.afr_high),
             (IDS.model_rail_target, IDS.img_rail_target, 0, IDS.rail_steps),

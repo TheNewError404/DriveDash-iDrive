@@ -5,9 +5,8 @@ import math
 from pathlib import Path
 
 import art
-import chrono
-import gauges
-from ids import IDS
+import chrono, gauges
+from ids import IDS, US
 import numerals
 from page_xml import Page
 from png import encode
@@ -101,14 +100,15 @@ class Panel(Page):
                 (IDS.img_status, status.images()), (IDS.img_slope, numerals.slopes()),
                 (IDS.img_slope_sign, status.signs()), (IDS.img_notice, chrono.notices()),
                 (IDS.img_stopwatch, [chrono.stopwatch()]), (IDS.img_track, status.track()),
-                (IDS.img_ron, numerals.fuels(STRIP_SIZE, numerals.RON_WIDTH, "l"))):
+                (IDS.img_ron, numerals.fuels(STRIP_SIZE, numerals.RON_WIDTH, "l")),
+                *([(IDS.img_wide, numerals.wides())] if US else [])):
             self.add(base, images)
 
     @staticmethod
     def empty(low, high):
         return numerals.count(low, high) - 1
 
-    # a number's image by its left edge and the baseline of its digits
+    # a number's image by its left edge and baseline
     def at(self, model, image, left, base, size):
         self.place(model, image, round(left), math.ceil(base) - numerals.reach(size)[0])
 
@@ -119,10 +119,15 @@ class Panel(Page):
 
     # the last digit, and all the others as one image beside it
     def pair(self, model, right, base):
-        pointed = model in (IDS.model_oil_pressure, IDS.model_afr)
+        pointed = model == IDS.model_afr or model == IDS.model_oil_pressure and not US
         self.cells(model, IDS.img_tile_white, right, base, MEDIUM, 1)
         first = IDS.img_point_white + IDS.point_high + 1 if pointed else IDS.img_tens_white
         self.at(model + 1, first, right - pitch(MEDIUM) + 1 - numerals.tens_width(), base, MEDIUM)
+
+    # a number in tens: its last two digits are one image
+    def wide(self, model, right, base):
+        self.at(model, IDS.img_wide + IDS.wide_blank, right - 2 * pitch(MEDIUM) - 1, base, MEDIUM)
+        self.at(model + 1, IDS.img_tens_white, right - 2 * pitch(MEDIUM) + 1 - numerals.tens_width(), base, MEDIUM)
 
     # before every other image, so that they cover none
     def place_backdrops(self):
@@ -136,14 +141,14 @@ class Panel(Page):
         self.cells(IDS.model_rpm, IDS.img_large, RPM_RIGHT, TOP_BASE, LARGE, 4)
         self.cells(IDS.model_speed, IDS.img_large, SPEED_RIGHT, TOP_BASE, LARGE, 3)
         self.place(IDS.model_gear, IDS.img_gear + IDS.gear_blank, *GEAR_BOX[:2])
-        self.pair(IDS.model_torque, in_line(TORQUE_CENTRE, "Nm"), TOP_BASE)
+        self.pair(IDS.model_torque, in_line(TORQUE_CENTRE, TORQUE_UNIT), TOP_BASE)
         self.pair(IDS.model_power, in_line(POWER_CENTRE, "hp"), TOP_BASE)
 
     def boost(self):
         self.place(IDS.model_arc, IDS.img_arc, *gauges.arc_box()[:2])
         self.place(IDS.model_marker, IDS.img_marker + IDS.marker_steps + 1, *gauges.arc_box()[:2])
-        self.cells(IDS.model_boost, IDS.img_boost, BOOST_RIGHT, BOOST_BASE, BOOST_SIZE, 3, 2)
-        self.cells(IDS.model_boost_target, IDS.img_target, UNDER_TARGET, UNDER_BASE, UNDER_SIZE, 3, 2)
+        self.cells(IDS.model_boost, IDS.img_boost, BOOST_RIGHT, BOOST_BASE, BOOST_SIZE, 3, BOOST_PLACES)
+        self.cells(IDS.model_boost_target, IDS.img_target, UNDER_TARGET, UNDER_BASE, UNDER_SIZE, 3, BOOST_PLACES)
         self.at(IDS.model_wastegate, IDS.img_wastegate + self.empty(0, IDS.wastegate_steps), WASTEGATE_LEFT - 1,
                 UNDER_BASE, UNDER_SIZE)
 
@@ -151,11 +156,12 @@ class Panel(Page):
         for i, model in enumerate((IDS.model_oil, IDS.model_oil_pressure, IDS.model_coolant, IDS.model_gearbox,
                                    IDS.model_iat, IDS.model_exhaust, IDS.model_rail, IDS.model_afr)):
             column, row = divmod(i, 4)
-            self.pair(model, COLUMNS[column] + VALUE, TOP + ROW * row + NUMBER_BASE)
-        for row, model, image, low, high in (
-                (2, IDS.model_rail_target, IDS.img_rail_target, 0, IDS.rail_steps),
-                (3, IDS.model_afr_target, IDS.img_afr, IDS.afr_low, IDS.afr_high)):
-            self.at(model, image + self.empty(low, high), COLUMNS[1] + TARGET_LEFT - 1,
+            draw = self.wide if US and model in (IDS.model_exhaust, IDS.model_rail) else self.pair
+            draw(model, COLUMNS[column] + VALUE, TOP + ROW * row + NUMBER_BASE)
+        for row, model, image, low, high, left in (
+                (2, IDS.model_rail_target, IDS.img_rail_target, 0, IDS.rail_steps, RAIL_LEFT),
+                (3, IDS.model_afr_target, IDS.img_afr, IDS.afr_low, IDS.afr_high, TARGET_LEFT)):
+            self.at(model, image + self.empty(low, high), COLUMNS[1] + left - 1,
                     TOP + ROW * row + UNDER_NAME_BASE, TARGET_SIZE)
 
     def pedals(self):

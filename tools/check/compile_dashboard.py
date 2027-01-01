@@ -15,9 +15,9 @@ SOURCES = [*sorted((APP / "reader").glob("*.cpp")), APP / "page/entry.cpp", *sor
            *sorted((ROOT / "platform/hmi-page").glob("*.cpp")), *sorted((ROOT / "platform/car-link").glob("*.cpp"))]
 
 
-def compiles(tools, source):
+def compiles(tools, source, *defines):
     try:
-        tools.check(source)
+        tools.check(source, *defines)
     except subprocess.CalledProcessError:
         return False
     return True
@@ -25,8 +25,10 @@ def compiles(tools, source):
 
 with tempfile.TemporaryDirectory() as temp:
     tools = Toolchain(temp)
+    page = APP / "page/entry.cpp"
     with ThreadPoolExecutor(3) as pool:
         results = list(pool.map(lambda source: compiles(tools, source), SOURCES))
-for source, ok in zip(SOURCES, results):
+    results.append(compiles(tools, page, "-DDASH_US"))
+for source, ok in zip([*SOURCES, page], results):
     print(source.relative_to(ROOT).as_posix(), "ok" if ok else "FAILED")
 sys.exit(not all(results))

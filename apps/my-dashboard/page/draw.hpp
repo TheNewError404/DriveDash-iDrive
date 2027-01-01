@@ -4,6 +4,7 @@
 #define APPS_MY_DASHBOARD_PAGE_DRAW_HPP
 #include "apps/my-dashboard/page/ignition.hpp"
 #include "apps/my-dashboard/page/judge.hpp"
+#include "apps/my-dashboard/page/measures.hpp"
 
 namespace dash {
 // all that one panel needs; in the maximum view the values are the session's best
@@ -37,10 +38,10 @@ inline void engine(Models& m, const Shown& s) {
     // in tens: nobody can read the last digit while it runs, and every change costs a redraw
     const Value rpm = v.rpm.valid ? Value((v.rpm.value + 5) / 10 * 10) : v.rpm;
     whole(m, model_rpm, red ? img_large_red : img_large, 4, rpm);
-    whole(m, model_speed, img_large, 3, v.speed);
+    whole(m, model_speed, img_large, 3, road_speed(v.speed));
     m.at(model_gear) = img_gear + (s.maxima ? unsigned(gear_blank) : s.gear);
-    tile(m, model_torque, tone_white, within(v.torque, 0, tens_white_high));
-    tile(m, model_power, tone_white, within(v.power, 0, tens_white_high));
+    tile(m, model_torque, tone_white, within(torque(v.torque), 0, tens_white_high));
+    tile(m, model_power, tone_white, within(power(v.power), 0, tens_white_high));
 }
 
 // the maximum view has the peak in the large digits, and nothing under them or on the arc
@@ -50,9 +51,9 @@ inline void boost(Models& m, const Shown& s) {
     m.at(model_arc) = img_arc + Models::level(v.boost.valid ? v.boost.value : 0, boost_full_mbar, arc_segments);
     m.at(model_marker) = img_marker + (target ? Models::level(v.boost_target.value, boost_full_mbar, marker_steps)
                                               : unsigned(marker_steps + 1));
-    fixed(m, model_boost, img_boost, 3, steps(v.boost, 10));
+    boost_number(m, model_boost, img_boost, v.boost);
     if (s.maxima) blank(m, model_boost_target, img_target, 3);
-    else fixed(m, model_boost_target, img_target, 3, steps(v.boost_target, 10));
+    else boost_number(m, model_boost_target, img_target, v.boost_target);
     const Value open = steps(v.wastegate, 5);
     m.at(model_wastegate) = s.judged.flat_out && !s.maxima ? img_wastegate_shut + open.value
                                                            : small(img_wastegate, s.maxima, open, 0, wastegate_steps);
@@ -60,16 +61,15 @@ inline void boost(Models& m, const Shown& s) {
 
 inline void tiles(Models& m, const Shown& s) {
     const Readings& v = s.values;
-    pointed(m, model_oil_pressure, s.judged.oil_low, steps(v.oil_pressure, 100));
-    tile(m, model_oil, tone(v.oil, oil_cold, oil_warn, oil_hot), within(v.oil, -49, 159));
-    tile(m, model_coolant, tone(v.coolant, coolant_cold, coolant_warn, coolant_hot), within(v.coolant, -49, 159));
-    tile(m, model_gearbox, tone(v.gearbox, gearbox_cold, gearbox_warn, gearbox_hot), within(v.gearbox, -49, 159));
-    tile(m, model_iat, tone(v.iat, -100, iat_warn, iat_hot), within(v.iat, -49, 159));
-    // the model's rare values from 1000 degrees up show as 999
-    tile(m, model_exhaust, tone(v.exhaust, -100, exhaust_warn, exhaust_hot), within(v.exhaust, -49, 999));
-    const Tone rail = s.judged.starved ? tone_hot : s.judged.rail_low ? tone_warn : tone_white;
-    tile(m, model_rail, rail, within(v.rail, 0, 999));
-    m.at(model_rail_target) = small(img_rail_target, s.maxima, steps(v.rail_target, 5), 0, rail_steps);
+    oil_pressure(m, s.judged.oil_low, v.oil_pressure);
+    tile(m, model_oil, tone(v.oil, oil_cold, oil_warn, oil_hot), temperature(v.oil));
+    tile(m, model_coolant, tone(v.coolant, coolant_cold, coolant_warn, coolant_hot), temperature(v.coolant));
+    tile(m, model_gearbox, tone(v.gearbox, gearbox_cold, gearbox_warn, gearbox_hot), temperature(v.gearbox));
+    tile(m, model_iat, tone(v.iat, -100, iat_warn, iat_hot), temperature(v.iat));
+    exhaust(m, tone(v.exhaust, -100, exhaust_warn, exhaust_hot), v.exhaust);
+    const Tone fuel = s.judged.starved ? tone_hot : s.judged.rail_low ? tone_warn : tone_white;
+    rail(m, fuel, v.rail);
+    m.at(model_rail_target) = small(img_rail_target, s.maxima, rail_target(v.rail_target), 0, rail_steps);
     pointed(m, model_afr, s.judged.lean, v.afr);
     m.at(model_afr_target) = small(img_afr, s.maxima, v.afr_target, afr_low, afr_high);
 }
@@ -116,6 +116,7 @@ inline void empty_panel(Models& m) {
     static const unsigned pairs[] = {model_torque, model_power, model_oil, model_oil_pressure, model_coolant,
                                      model_gearbox, model_iat, model_exhaust, model_rail, model_afr};
     for (unsigned i = 0; i < sizeof pairs / sizeof pairs[0]; ++i) blank(m, pairs[i], img_tile_white, 1);
+    empty_wide(m);
     const Value none;
     m.at(model_afr_target) = small(img_afr, true, none, afr_low, afr_high);
     m.at(model_rail_target) = small(img_rail_target, true, none, 0, rail_steps);

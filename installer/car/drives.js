@@ -5,8 +5,8 @@ const DRIVE = /^drive-\d\.csv$/;
 async function fetchDrives(dash, shelf, progress) {
   const names = await dash.list();
   const drives = [...names].filter(name => DRIVE.test(name)).sort();
-  const others = [['events-old.txt', 'keepAlarms'], ['events.txt', 'keepAlarms'], ['chrono.txt', 'keepTimes']]
-    .filter(([name]) => names.has(name));
+  const others = [['events-old.txt', 'keepAlarms'], ['events.txt', 'keepAlarms'], ['chrono.txt', 'keepTimes'],
+    ['chrono-us.txt', 'keepTimes']].filter(([name]) => names.has(name));
   const all = [...drives.map(name => [name, 'keep']), ...others];
   let kept = 0;
   for (const [index, [name, keep]] of all.entries()) {

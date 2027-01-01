@@ -1,6 +1,11 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # the dashboard's colours and the places that the backdrop and the models share
+from ids import US
 from ink import pitch, width_of
+
+# the units as they are written, and the decimal places of the boost
+SPEED_UNIT, TORQUE_UNIT, HEAT, PRESSURE = ("mph", "lb-ft", "\u00b0F", "psi") if US else ("km/h", "Nm", "\u00b0C", "bar")
+BOOST_PLACES = 1 if US else 2
 
 WHITE = "#ffffff"      # the numbers, which the eye has to find first
 M_BLUE, LIGHT, LINE = "#1c69d4", "#81c4ff", "#3a4453"
@@ -32,7 +37,7 @@ RPM_SCALE = 32        # baseline of the thousands
 TOP_BASE = 86
 LARGE, MEDIUM, END_NAME, UNIT_GAP = 67, 67, 30, 8  # the numbers, their units and the gap between the two
 RPM_RIGHT = LEFT + 4 * pitch(LARGE)
-SPEED_RIGHT = RIGHT - width_of("km/h", END_NAME) - UNIT_GAP
+SPEED_RIGHT = RIGHT - width_of(SPEED_UNIT, END_NAME) - UNIT_GAP
 GEAR_BOX = (MIDDLE - 29, TOP_BASE - 51, 58, 56)
 GEAR_BASE, GEAR_SIZE = TOP_BASE, 65
 
@@ -50,6 +55,8 @@ NAME_LEFT = SYMBOL + 6  # from the tile's left edge
 VALUE = TILE - round(width_of("bar", SMALL)) - 3  # where every number ends, so that they stand in one line
 TARGET_SIZE, TARGET_ROOM = 32, 41
 TARGET_LEFT = NAME_LEFT + width_of("TGT", SMALL) + 5
+# four digits of a rail target leave no room for the name before them
+RAIL_LEFT, RAIL_ROOM = (NAME_LEFT, 60) if US else (TARGET_LEFT, TARGET_ROOM + 6)
 SIDE_NAME, SIDE_NAME_BASE = 35, TOP + 21  # the names between the tiles
 THIRD = TOP + 2 * ROW + NUMBER_BASE       # the line of the third tiles, which goes on between them
 

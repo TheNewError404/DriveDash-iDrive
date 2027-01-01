@@ -3,6 +3,7 @@
 import string
 
 from PIL import Image, ImageDraw
+from ids import US
 from ink import FINE, MINUS, face, pitch, width_of
 
 # name of the font in the page, size, whether it is the numbers' weight, characters; - stands for the longer dash
@@ -12,7 +13,7 @@ FONTS = (("b118", 118, True, FIGURES), ("b96", 96, True, FIGURES), ("b54", 54, T
          ("b46", 46, True, FIGURES + "+"), ("b42", 42, True, FIGURES), ("b38", 38, True, FIGURES + "+"),
          ("b36", 36, True, FIGURES + "+"), ("n40", 40, False, FULL), ("n38", 38, False, FULL),
          ("n36", 36, False, string.digits + "-"), ("n34", 34, False, FULL), ("n30", 30, False, NAMES),
-         ("n28", 28, False, NAMES), ("n26", 26, False, NAMES), ("n24", 24, False, "hpsgkm/%"))
+         ("n28", 28, False, NAMES), ("n26", 26, False, NAMES), ("n24", 24, False, "hpsgkm/%" + "ft" * US))
 PAD = 3
 
 

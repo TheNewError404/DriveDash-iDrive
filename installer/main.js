@@ -4,9 +4,9 @@ const { BrowserWindow, Menu, app, dialog, ipcMain, shell } = require('electron')
 const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const { dirname, join, resolve } = require('node:path');
 const { garage } = require('./car');
-const { COLUMNS } = require('./drives/columns');
 const { driveTable, timesTable } = require('./drives/csv');
 const { Shelf } = require('./drives/shelf');
+const { inUnits } = require('./drives/units');
 const { Session } = require('./session');
 
 const ROOT = join(__dirname, '..');
@@ -65,9 +65,9 @@ function open() {
 }
 
 // a drive, an alarm or the best times as a file for a spreadsheet, where the user wants it
-async function save(id) {
+async function save(id, units) {
   const locale = app.getSystemLocale();
-  const drive = id === 'times' ? null : shelf.open(id);
+  const drive = id === 'times' ? null : inUnits(shelf.open(id), units);
   const text = drive ? driveTable(drive, locale) : timesTable(shelf.list().times, locale);
   const name = drive ? `${drive.cause ?? 'Drive'} ${drive.title ?? ''}`.trim().replaceAll(':', '-') : 'Best times';
   const { canceled, filePath } = await dialog.showSaveDialog(window, {
@@ -88,7 +88,7 @@ function start() {
   handle('view', () => session.view());
   handle('run', (name, values) => session.run(String(name), values));
   handle('drives', () => shelf.list());
-  handle('drive', id => ({ ...shelf.open(id), columns: COLUMNS }));
+  handle('drive', (id, units) => inUnits(shelf.open(id), units));
   handle('save', save);
   handle('folder', () => shell.openPath(shelf.folder));
   handle('licenses', () => ({ text: licenses(), more: existsSync(CHROMIUM) }));

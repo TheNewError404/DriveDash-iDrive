@@ -26,6 +26,11 @@ aside { display: flex; flex-direction: column; min-height: 0; }
 .entry[aria-current=true] { background: #18202b; }
 .entry[aria-current=true]::before { content: ""; position: absolute; left: 7px; top: 12px; width: 5px; height: 17px; background: var(--one); transform: skewX(-23.4deg); }
 aside > button { padding: 8px 14px; font-size: 16px; }
+.units { display: flex; align-items: center; gap: 4px; }
+.units span { margin-right: 8px; }
+#agree .units { margin: 14px 0 12px; }
+aside .units { margin-bottom: 8px; }
+aside .units .tab { flex: 1; }
 
 .sheet { display: flex; flex-direction: column; min-height: 0; }
 #one { flex: 1; display: flex; flex-direction: column; min-height: 0; }

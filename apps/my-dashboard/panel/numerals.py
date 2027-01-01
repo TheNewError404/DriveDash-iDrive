@@ -2,7 +2,7 @@
 # the images of the numbers: single digits, all digits but the last, and small numbers that are one image each
 import math
 
-from ids import IDS
+from ids import IDS, US
 from ink import MINUS, Sheet, pitch, width_of
 from gauges import severity
 from theme import *
@@ -58,6 +58,13 @@ def pointed(color):
             for text in [*(f"{n}." for n in range(IDS.point_high + 1)), ""])
 
 
+# the last two digits of a number in tens; its other digits are those of tens()
+def wides():
+    for color in (WHITE, AMBER, HOT):
+        yield from (written(f"{n}0", MEDIUM, 2 * pitch(MEDIUM) + 2, color) for n in range(10))
+    yield from (written(text, MEDIUM, 2 * pitch(MEDIUM) + 2, WHITE, "r") for text in (MINUS, "", "0"))
+
+
 # how many images a range of numbers has: one each, one for no value and an empty one
 def count(low, high):
     return high - low + 3
@@ -78,7 +85,8 @@ def afr_targets():
 
 
 def rail_targets():
-    return numbers((str(5 * n) for n in range(IDS.rail_steps + 1)), TARGET_SIZE, TARGET_ROOM + 6, LIGHT, "l")
+    step = 50 if US else 5
+    return numbers((str(step * n) for n in range(IDS.rail_steps + 1)), TARGET_SIZE, RAIL_ROOM, LIGHT, "l")
 
 
 IGNITION_WIDTH = 104

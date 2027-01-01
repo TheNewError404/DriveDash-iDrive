@@ -5,7 +5,11 @@
 #include "apps/my-dashboard/chrono/halo.hpp"
 
 namespace chrono {
+#ifdef DASH_US
+#include <build/my-dashboard/letters-us.inc>
+#else
 #include <build/my-dashboard/letters.inc>
+#endif
 
 enum Colour {
     white = 0xffffff, grey = 0x93a1b2, night = 0x04070c, ink = 0xd8e0e9, blue = 0x1c69d4, light = 0x81c4ff,

@@ -49,8 +49,8 @@ class Car {
     return this.dash.state();
   }
 
-  async install(folder, progress) {
-    const { data, needs } = unpack(folder);
+  async install(folder, progress, units) {
+    const { data, needs } = unpack(folder, units);
     progress({ step: 'check' });
     await this.fits(needs);
     await this.dash.install(data, (copied, total) => progress({ step: 'copy', copied, total }));

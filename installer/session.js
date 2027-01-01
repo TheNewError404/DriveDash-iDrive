@@ -92,12 +92,12 @@ class Session {
   }
 
   // other software is no obstacle, but it takes a second yes
-  async install({ accepted, otherSoftware }) {
+  async install({ accepted, otherSoftware, units }) {
     const car = this.connected();
     if (accepted !== true) throw new Error('Accept the risk first.');
     if (!this.shown.same && otherSoftware !== true) throw new Error('Confirm the different software first.');
     try {
-      await this.payload(folder => car.install(folder, progress => this.show({ progress })));
+      await this.payload(folder => car.install(folder, progress => this.show({ progress }), units));
     } catch (error) {
       // what a copy cut short has left is shown too, when the car still answers
       this.show({ dash: await car.state().catch(() => this.shown.dash) });

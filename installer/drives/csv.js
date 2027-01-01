@@ -22,12 +22,12 @@ function table(rows, locale) {
 }
 
 // only the columns with something in them
-function driveTable({ values }, locale) {
-  const keys = Object.keys(COLUMNS).filter(key => values[key].some(value => !Number.isNaN(value)));
-  const title = key => COLUMNS[key][0] + (COLUMNS[key][1] && ` (${COLUMNS[key][1]})`);
+function driveTable({ values, columns = COLUMNS }, locale) {
+  const keys = Object.keys(columns).filter(key => values[key].some(value => !Number.isNaN(value)));
+  const title = key => columns[key][0] + (columns[key][1] && ` (${columns[key][1]})`);
   const cell = (key, at) => {
     const value = values[key][at];
-    return key === 'gear' && value < 1 ? GEARS[value + 2] : [value, COLUMNS[key][2]];
+    return key === 'gear' && value < 1 ? GEARS[value + 2] : [value, columns[key][2]];
   };
   return table([keys.map(title), ...Array.from(values.time, (_, at) => keys.map(key => cell(key, at)))], locale);
 }

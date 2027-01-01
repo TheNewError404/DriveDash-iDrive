@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 const { join } = require('node:path');
 const { alarms, head, parse, summary } = require('./drive');
-const { times } = require('./times');
+const { times, unitsOf } = require('./times');
 
-const ALARMS = 'alarms.txt', TIMES = 'best-times.txt';
+const ALARMS = 'alarms.txt', TIMES = { metric: 'best-times.txt', us: 'best-times-us.txt' };
 const ENTRY = /\n(?=\d{4}-\d\d-\d\d |clock not set )/;
 
 class Shelf {
@@ -32,7 +32,7 @@ class Shelf {
 
   keepTimes(text) {
     times(text);
-    this.write(TIMES, text);
+    this.write(TIMES[unitsOf(text)], text);
   }
 
   write(name, text) {
@@ -77,10 +77,10 @@ class Shelf {
   }
 
   list() {
-    const bests = this.read(TIMES);
+    const bests = Object.values(TIMES).map(name => this.read(name)).filter(Boolean);
     return {
       drives: this.names().map(name => this.entry(name)).filter(Boolean),
-      times: bests ? times(bests).filter(line => line.best.length) : [],
+      times: bests.flatMap(times).filter(line => line.best.length),
       alarms: this.alarms().map(({ title, cause }) => ({ title, cause })),
     };
   }

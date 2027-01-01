@@ -37,14 +37,15 @@ class Toolchain:
         self.run("qcc", *QCC, "-I" + ROOT.as_posix(), *sources, "-o", target, "-lm")
 
     # with every warning as an error, and nothing kept
-    def check(self, source):
-        self.run("qcc", *QCC, "-Wc,-Wextra", "-Wc,-Werror", "-I" + ROOT.as_posix(), "-c", source, "-o",
+    def check(self, source, *defines):
+        self.run("qcc", *QCC, "-Wc,-Wextra", "-Wc,-Werror", *defines, "-I" + ROOT.as_posix(), "-c", source, "-o",
                  Path(self.temp) / f"{source.stem}.o")
 
     # returns the libraries that the page's library needs
-    def library(self, target, sources, idrive):
+    def library(self, target, sources, idrive, *defines):
         needed = [idrive / name for name in IDRIVE] + [self.sdp / "target/qnx6/x86/lib" / name for name in SYSTEM]
-        self.run("ntox86-g++", *GPP, f"-Wl,-soname,{target.name}", "-I", ROOT, *sources, *needed, "-o", target)
+        self.run("ntox86-g++", *GPP, *defines, f"-Wl,-soname,{target.name}", "-I", ROOT, *sources, *needed, "-o",
+                 target)
         # with -nostdlib nothing would run what fills in a variable at the start
         if ".ctors" in self.run("ntox86-objdump", "-h", target):
             raise SystemExit(f"{target.name} has variables that only code at the start fills in")

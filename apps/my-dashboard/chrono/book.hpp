@@ -105,7 +105,8 @@ public:
     }
 
 private:
-    static const char* title() { return "DriveDash Chrono 1\n"; }
+    // each set of intervals has its own
+    static const char* title() { return book_title; }
 
     // the lines come first, the two runs after them
     short& number(int i) {

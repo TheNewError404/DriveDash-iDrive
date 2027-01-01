@@ -2,6 +2,11 @@
 // image ids, model ids and gauge ranges; panel/ids.py reads these numbers, so both sides stay equal
 #ifndef APPS_MY_DASHBOARD_PAGE_IDS_HPP
 #define APPS_MY_DASHBOARD_PAGE_IDS_HPP
+#ifdef DASH_US
+#include "apps/my-dashboard/page/ids_us.hpp"
+#else
+#include "apps/my-dashboard/page/ids_metric.hpp"
+#endif
 
 namespace dash {
 // image ids; back and side come as live, maximum and red
@@ -11,10 +16,9 @@ enum {
     img_rpm_high = 55070, img_rpm_high_dark = 55090,
     img_large = 55104, img_large_red = 55118, img_boost = 55132, img_target = 55146, img_gear = 55160,
     img_tile_white = 55180, img_tile_cold = 55192, img_tile_warn = 55204, img_tile_hot = 55216,
-    img_tens_white = 55230, img_tens_cold = 55320, img_tens_warn = 55340, img_tens_hot = 55370,
-    img_point_white = 55410, img_point_hot = 55441,
+    img_tens_white = 55230,
     img_arc = 55480, img_marker = 55520, img_wastegate = 55590, img_wastegate_shut = 55613,
-    img_rail_target = 55620, img_afr = 55680,
+    img_afr = 55680,
     img_throttle = 55750, img_percent = 55780, img_brake = 55890,
     img_advance = 55900, img_fuel = 55963, img_bars = 55980, img_retard = 56030,
     img_volts = 56070, img_status = 56160, img_ron = 56200, img_slope = 56220, img_slope_sign = 56350,
@@ -44,17 +48,16 @@ enum {
     rpm_segments = 45, rpm_light = 24, rpm_blue = 29, rpm_red = 33, rpm_full = 7500, rpm_shift = 5600,
     rpm_cold_line = 4500, arc_segments = 36, boost_full_mbar = 1500, marker_steps = 60, throttle_segments = 20
 };
-// all digits of a number but the last, as one image: each colour from 0 up to its low, then amber and red from their
-// high on; white and cold go on with the minus alone and with the digits 1 to 4
-enum { tens_minus = 85, tens_white_high = 849, tens_negatives = 5, cold_low = 7, warn_low = 15, warn_high = 85,
-       hot_low = 29, hot_high = 95 };
+// all digits of a number but the last, as one image; white and cold go on with the minus alone and with the digits 1
+// to 4
+enum { tens_minus = 85, tens_white_high = 849, tens_negatives = 5 };
 // the same for a number with one decimal place, each image with the point, and then an empty one
 enum { point_high = 29 };
 // small numbers, each followed by an image for no value and an empty one: AFR and volts in tenths, advance in degrees,
-// retard in halves of one, RON, rail target and wastegate in fives; two cylinders share an image, a degree a level
+// retard in halves of one, RON, wastegate in fives, and the rail target; two cylinders share an image, a degree a level
 enum {
     afr_low = 100, afr_high = 160, advance_low = 15, advance_high = 45, retard_steps = 30, bar_levels = 6,
-    ron_low = 91, ron_high = 98, rail_steps = 50, wastegate_steps = 20, volts_low = 80, volts_high = 160
+    ron_low = 91, ron_high = 98, wastegate_steps = 20, volts_low = 80, volts_high = 160
 };
 // the slope's number: tenths of a percent below slope_whole of them, then whole ones up to slope_high, the image
 // slope_last; its wedge with the sign: up and down, the same two for whole numbers, level, and nothing

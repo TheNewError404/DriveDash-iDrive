@@ -7,8 +7,10 @@
 
 namespace chrono {
 inline Word number(int n) { return n == none ? Word("-") : Word().add(n); }
-// tenths of a second, whole metres
-inline Word result(int i, int value) { return stops(i) ? Word().fixed(value, 10, 0) : Word().fixed(value, 100, 1); }
+// whole metres or feet, and tenths of a second
+inline Word way(int tenths) { return Word().fixed(way_shown(tenths), 10, 0); }
+inline Word speed(int kmh) { return number(speed_shown(kmh)).add(" ").add(speed_unit); }
+inline Word result(int i, int value) { return stops(i) ? way(value) : Word().fixed(value, 100, 1); }
 
 class Side {
 public:
@@ -21,13 +23,13 @@ public:
         w.slope = none;
         if (!run_.length) return empty(w);
         const Word g = now_.along == none ? Word("-") : Word().fixed(abs_(now_.along), 1000, 2);
-        w.title = run_.head >= 0 ? range(run_.head).add(" km/h") : Word(pull_ ? "Pull" : "Braking");
+        w.title = run_.head >= 0 ? range(run_.head).add(" ").add(speed_unit) : Word(pull_ ? "Pull" : "Braking");
         w.value = run_.head >= 0 ? result(run_.head, run_.value) : live_ ? g : result(any(), run_.length);
         w.unit = Word(run_.head < 0 && live_ ? "g" : unit());
         if (run_.head >= 0) timed(w);
         else going(w);
-        w.first = number(run_.from).add(" km/h");
-        if (!live_) w.last = number(run_.to).add(" km/h");
+        w.first = speed(run_.from);
+        if (!live_) w.last = speed(run_.to);
         last_three(w);
         curve(w);
     }
@@ -35,7 +37,7 @@ public:
 private:
     static int abs_(int n) { return n < 0 ? -n : n; }
     int any() const { return pull_ ? 0 : int(pulls); }
-    const char* unit() const { return pull_ ? "s" : "m"; }
+    const char* unit() const { return pull_ ? "s" : way_unit; }
     unsigned bright() const { return palette(!pull_).bright; }
 
     void empty(Wing& w) const {
@@ -50,7 +52,7 @@ private:
         n.unit = Word(unit);
         n.color = color;
     }
-    void peak(Note& n) const { note(n, Word("Peak"), number(run_.peak ? run_.peak : int(none)), "hp"); }
+    void peak(Note& n) const { note(n, Word("Peak"), number(run_.peak ? power_shown(run_.peak) : int(none)), "hp"); }
     void best(Note& n) const {
         const int value = span_ < 0 ? 0 : watch_.book.line(span_).best[0];
         if (value) note(n, Word("Best"), result(span_, value), unit(), bright());

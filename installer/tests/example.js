@@ -101,12 +101,12 @@ function alarm() {
 }
 
 // best times of a few intervals; the other numbers of the file stay at zero
-function times() {
+function times(title = 'DriveDash Chrono 1') {
   const numbers = Array(53 * 10 + 162).fill(0);
   [[0, 471, 478, 486], [2, 253, 260, 0], [3, 312, 319, 335], [7, 362, 368, 0]].forEach(([line, ...best]) =>
     best.forEach((value, i) => { numbers[line * 53 + i] = value; }));
   const sum = numbers.reduce((all, value) => (Math.imul(all, 31) + value) >>> 0, 0) % 1e6;
-  return `DriveDash Chrono 1\n${[...numbers, sum].join(' ')}\n`;
+  return `${title}\n${[...numbers, sum].join(' ')}\n`;
 }
 
 if (require.main === module) {

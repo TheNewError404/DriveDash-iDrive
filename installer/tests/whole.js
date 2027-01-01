@@ -18,11 +18,13 @@ async function whole(folder, other) {
   const there = await garage().connect({ host: '127.0.0.1', port: car.port, password: PASSWORD }, () => {});
   try {
     assert.equal(await there.sameSoftware(), !other);
-    await there.install(PAYLOAD, () => {});
+    // one car gets the metric page, the other one that in miles
+    await there.install(PAYLOAD, () => {}, other ? 'us' : 'metric');
     const { installed, flags } = await there.state();
     assert.deepEqual([installed, flags.armed], [true, true]);
     for (const name of [...contents.files, contents.entry]) {
-      assert.ok(fs.readFileSync(join(home, name)).equals(fs.readFileSync(join(PAYLOAD, name))), name);
+      const from = join(PAYLOAD, other && contents.measured.includes(name) ? 'us' : '', name);
+      assert.ok(fs.readFileSync(join(home, name)).equals(fs.readFileSync(from)), name);
     }
     await there.remove();
     assert.equal((await there.state()).restartRequired, true);

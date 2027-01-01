@@ -9,6 +9,9 @@ module.exports = {
   entry: NAME + '.manifest',
   files: ['lib' + NAME + '.so', NAME + '.xml', NAME + '_ALL_Texts.zip', NAME + '_ALL_Images.zip', 'nbt_dash',
     'nbt_hud_solo'],
+  // the page is built once for each of these, and those files of it differ: the ones of us lie in a folder us
+  units: ['metric', 'us'],
+  measured: ['lib' + NAME + '.so', NAME + '.xml', NAME + '_ALL_Images.zip'],
   programs: ['lib' + NAME + '.so', 'nbt_dash', 'nbt_hud_solo'],
   // draws in the head-up display until it is asked to end, and clears it then
   drawing: 'nbt_hud_solo',
@@ -22,7 +25,8 @@ module.exports = {
   // how the page's earlier starts went: a new version has to prove itself again
   starts: ['attempt', 'disabled', 'proven', 'active', 'displayed'],
   // the driver's own: an update keeps them, a removal deletes them
-  kept: ['events.txt', 'events-old.txt', 'chrono.txt', 'background-off', 'background-trial', 'background-proven',
+  kept: ['events.txt', 'events-old.txt', 'chrono.txt', 'chrono-us.txt', 'background-off', 'background-trial',
+    'background-proven',
     'hud-off', 'hud-solo.txt', 'drives-off', 'track-on', 'chrono-trial', 'chrono-proven', 'chrono-again', 'chrono-off',
     ...Array.from({ length: 8 }, (_, slot) => `drive-${slot}.csv`)],
 };

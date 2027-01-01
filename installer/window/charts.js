@@ -51,7 +51,7 @@ class Charts {
       return;
     }
     for (const keys of GROUPS[this.group]) {
-      const lines = linesOf(keys, this.drive.values);
+      const lines = linesOf(keys, this.drive);
       const row = this.box.appendChild(make('div', 'lane'));
       const lane = new Lane(row, lines);
       lane.values = row.appendChild(this.legend(lines));
