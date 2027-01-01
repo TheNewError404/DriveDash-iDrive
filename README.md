@@ -22,20 +22,45 @@
 
 DriveDash runs on the car's own head unit, as a page under **Vehicle information**.
 
-| Part | What you get |
-|---|---|
-| **[Dashboard](#dashboard)** | Engine values live, the highest and lowest of the session, and alarms |
-| **[Chrono](#chrono)** | Acceleration and braking, timed by themselves |
-| **[Head-up display](#head-up-display)** · new | Engine speed, gear and the turns of Google Maps |
-| **[Your drives on the PC](#your-drives-on-the-pc)** · new | Every drive as charts, and as a table for Excel |
-| **[Track mode](#track-mode)** · new | The values that matter most at full load, more often |
+<table>
+  <tr>
+    <td width="44%"><a href="#dashboard"><img src="docs/images/part-dashboard.png" alt="The dashboard"></a></td>
+    <td><b><a href="#dashboard">Dashboard</a></b><br>
+    What the engine is doing, live on one page: boost against its target, oil pressure, mixture, the ignition of
+    each cylinder and every temperature. Four alarms turn the panel red and say what is wrong.</td>
+  </tr>
+  <tr>
+    <td width="44%"><a href="#chrono"><img src="docs/images/part-chrono.png" alt="Chrono after a pull and a braking"></a></td>
+    <td><b><a href="#chrono">Chrono</a></b><br>
+    Put your foot down and the clock starts by itself. 0–100, 80–120, 100–200 km/h and your braking distances,
+    with the curve of each run, the G forces and your three best.</td>
+  </tr>
+  <tr>
+    <td width="44%"><a href="#head-up-display"><img src="docs/images/part-hud.png" alt="The head-up display in the evening"></a></td>
+    <td><b><a href="#head-up-display">Head-up display</a></b> · new<br>
+    Engine speed, gear and the next turn of Google Maps on the windscreen, drawn like the car's own signs: white
+    by day, orange in the evening.</td>
+  </tr>
+  <tr>
+    <td width="44%"><a href="#your-drives-on-the-pc"><img src="docs/images/part-drives.png" alt="A drive in the installer"></a></td>
+    <td><b><a href="#your-drives-on-the-pc">Your drives on the PC</a></b> · new<br>
+    Your last eight drives on one line of time. Find the moment, see what boost, mixture and temperatures did,
+    and take it all to Excel.</td>
+  </tr>
+  <tr>
+    <td width="44%"><a href="#track-mode"><img src="docs/images/part-track-mode.png" alt="The words Track mode on the dashboard"></a></td>
+    <td><b><a href="#track-mode">Track mode</a></b> · new<br>
+    For hard driving: at full load it watches the mixture, the fuel rail and the oil pressure more closely, so
+    their alarms come sooner.</td>
+  </tr>
+</table>
 
 > [!WARNING]
 > **Hobby project, use it at your own risk.** It installs software on your car's head unit, and I can test it
 > **on my own car only**. Its alarms are rules of thumb and no replacement for the car's own warnings.
 >
-> I make it alone, in my free time, and work on the features that interest me. I cannot promise to answer every request
-> or to fix what I cannot test.
+> **I make it alone, in my free time.** I work on it when I have the time and feel like it, not continuously, and on the
+> features that interest me. I cannot promise to answer every request or to fix what I cannot test.
 
 ## New in 0.2.0
 
@@ -49,6 +74,11 @@ In the evening it turns orange, as the car's own signs do.
 </p>
 
 The speed and the warnings stay the car's own. A box in the settings turns it off.
+
+> [!IMPORTANT]
+> **The turns need Android Auto installed on the iDrive itself**, as software that runs on the head unit. With an external
+> module, one of the boxes wired between the iDrive and the screen that bring their own Android Auto, DriveDash cannot
+> read the turns. The engine speed and the gear do not depend on it.
 
 <details>
 <summary>A motorway exit and a roundabout, side by side</summary>
@@ -69,28 +99,33 @@ moment to read it, drag to look closer.
 - **A drive holds no position, and nothing leaves your PC.** A box in the settings turns the writing off
 
 <details>
-<summary>More pictures: boost, power, temperatures, table, best times and alarms</summary>
+<summary>More pictures: boost, power, temperatures, table and alarms</summary>
 
-| Boost against its target, a closer look | Power, torque and the forces on the car |
+![The boost of a drive against its target](docs/images/installer-turbo.png)
+
+| Power, torque and the forces on the car | Temperatures |
 |---|---|
-| ![The boost of a drive against its target](docs/images/installer-turbo.png) | ![The power of a drive](docs/images/installer-power.png) |
+| ![The power of a drive](docs/images/installer-power.png) | ![The temperatures of a drive](docs/images/installer-temperatures.png) |
 
-| Temperatures | The same drive as a table |
+| The same drive as a table | The seconds around an alarm |
 |---|---|
-| ![The temperatures of a drive](docs/images/installer-temperatures.png) | ![A drive as a table](docs/images/installer-table.png) |
+| ![A drive as a table](docs/images/installer-table.png) | ![The seconds around an alarm](docs/images/installer-alarm.png) |
 
-| The best times of Chrono | The seconds around an alarm |
-|---|---|
-| ![The best times](docs/images/installer-times.png) | ![The seconds around an alarm](docs/images/installer-alarm.png) |
-
-*The drive, the times and the alarm in these pictures are invented.*
+*The drive and the alarm in these pictures are invented.*
 
 </details>
 
 ### Track mode
 
 At full load it reads the mixture, the fuel rail and the oil pressure more often, and their alarms come sooner with them.
-It is a box in the settings, off from the start. Its name stands between the gear and the boost while it is on.
+It is off until you turn it on:
+
+1. Open **DriveDash** on the iDrive and press the **OPTION** button beside the knob.
+2. Choose **DriveDash settings**.
+3. Tick **Track mode: faster readings at full load**.
+
+Back on the dashboard **Track mode** stands in red between the gear and the boost. It stays on, also after a restart, until
+you untick the box.
 
 ![A pull in third gear with the track mode on](docs/images/track-mode.gif)
 
@@ -123,24 +158,31 @@ An **alarm** turns the panel red and says what is wrong:
 | ![Values at full load](docs/images/full-load.png) | ![The panel turns red with the alarm's name](docs/images/alarm.png) |
 
 A value that is missing shows a dash, never a guess. The [app's README](apps/my-dashboard/README.md) lists where every
-value comes from.
+value comes from. The units are metric: km/h, °C, bar and Nm.
 
 ## Chrono
 
-Acceleration and braking are timed by themselves while you drive. It shows the last three, keeps the best three of each
-interval, and draws the run, the forces and the slope of the road.
-
-![Chrono in the car, after a run from 100 to 200 km/h](docs/images/chrono-car.jpg)
-
-<details>
-<summary>A pull and a braking, drawn larger</summary>
+There is nothing to press. Accelerate hard or brake hard, and Chrono times it by itself, also while another page is shown.
 
 ![Chrono with a pull and a braking](docs/images/chrono.png)
 
+- **Acceleration:** 0–100, 0–200, 60–100, 80–120 and 100–200 km/h
+- **Braking:** the metres from 200, 130, 100, 80 and 60 km/h to a standstill
+- **The whole run:** its curve, the peak power, the G forces and the slope of the road
+- **Fair results only:** a run downhill or with a short run-up is shown, but does not count as a best
+
+The three best of each interval stay in the car, and the installer brings them to the PC:
+
+![The best times of Chrono on the PC](docs/images/installer-times.png)
+
+<details>
+<summary>Chrono in the car</summary>
+
+![Chrono in the car, after a run from 100 to 200 km/h](docs/images/chrono-car.jpg)
+
 </details>
 
-*The pictures with the car around the screen are photos, straightened and with their contrast raised. The others are
-drawn on a PC with example values.*
+*Pictures with the car around the screen are real photos. The others are made on a PC with example values.*
 
 ## Will it run on my BMW?
 
@@ -158,15 +200,13 @@ tried on a PC only, so values can be missing or wrong there.
 
 **What the iDrive needs**
 
-- **SSH access.** The installer does not unlock it; the manager of
-  [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) can.
-- **`REMOTE_HMI` turned on** in HU_NBT; without it iDrive loads no app. Leave `TERMINAL_UI` as it is:
-  [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) reports black screens after coding it.
+- **SSH access.** The installer does not unlock it.
+- **`REMOTE_HMI` turned on** in HU_NBT; without it iDrive loads no app. Leave `TERMINAL_UI` as it is: black screens have
+  been reported after coding it.
 - **Other software than mine** (G14024I) can be tried: the installer says so and asks first, and it stops when that
   software lacks something DriveDash needs.
 
-<details>
-<summary><b>What to expect from each engine</b></summary>
+### What to expect from each engine
 
 | Engine | Expected | Tried |
 |---|---|---|
@@ -183,8 +223,6 @@ On an engine that is not in this list the engine's own values show dashes instea
 shift lights are those of the N55, and the head-up display stays off when it is missing or of another size.
 
 The engine control unit of my car is a DME MEVD17.2.
-
-</details>
 
 <details>
 <summary><b>What has been seen on my car</b></summary>
@@ -238,8 +276,15 @@ The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
 
 ## Coming later
 
-**Diagnosis:** the faults of the car's control units on a page of their own, and a look at the engine's health that
-compares the six cylinders at idle.
+What I am working on. Each part comes out once I have driven with it, and I give no dates.
+
+| Part | What it will do |
+|---|---|
+| **Diagnosis** | The faults of 24 control units in one list on the iDrive: what each one means, its date and its kilometres, the active ones first. It can clear them too, after a question |
+| **Engine health** | The six cylinders compared at idle, with their misfires, the water pump, the fuel rail and the mixture |
+| **MHD** | For an N55 flashed with a MHD MultiMap: see which map is in use and change it from the iDrive, with the exhaust flap and the maximum cooling. Off from the start |
+| **Chrono in the head-up display** | The time of a pull, and the gap to your best, while it goes on |
+| **US units** | mph, °F, psi and lb-ft, and intervals such as 0–60 mph |
 
 ## For developers
 
@@ -318,7 +363,7 @@ DriveDash is under the [PolyForm Noncommercial License 1.0.0](LICENSE). In short
 You can send ideas, reports and pull requests, without a promise that they go in. What you send comes in under the same
 license.
 
-BMW and iDrive are trademarks of BMW AG. This project is not affiliated with or endorsed by BMW.
+BMW and iDrive are trademarks of BMW AG. This project is not affiliated with or endorsed by BMW or MHD.
 
 ## Credits
 
