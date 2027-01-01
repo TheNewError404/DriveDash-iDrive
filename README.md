@@ -15,6 +15,7 @@
   <a href="#new-in-02">New in 0.2</a> ·
   <a href="#will-it-run-on-my-bmw">Will it run on my BMW?</a> ·
   <a href="#install">Install</a> ·
+  <a href="#with-apps-from-others">With other apps</a> ·
   <a href="#what-it-does-to-the-car">What it does to the car</a>
 </p>
 
@@ -68,8 +69,18 @@ DriveDash runs on the car's own head unit, as a page under **Vehicle information
 > **I make it alone, in my free time.** I work on it when I have the time and feel like it, not continuously, and on the
 > features that interest me. I cannot promise to answer every request or to fix what I cannot test.
 
-## New in 0.2
+> [!IMPORTANT]
+> **Do you also use apps from other people on this iDrive?** The engine control unit answers one app at a time. While an app
+> from somebody else that reads the engine is on the screen, DriveDash lets it go first and
+> **stops reading boost, oil pressure, mixture and the like**. That is meant to be so and no fault of either app, and it
+> comes back by itself.
+> [What goes on and what pauses](#with-apps-from-others).
+>
+> **With DriveDash, the radio, the navigation, the phone and Android Auto nothing pauses.**
+>
+> **The alarms of DriveDash show on its own page only**, never over another one.
 
+## New in 0.2
 ### Head-up display
 
 The engine speed and the gear in the factory head-up display, and the next turn while Google Maps guides in Android Auto.
@@ -183,7 +194,8 @@ The **flag** button shows the highest and lowest values of the session:
 
 *The third button in this photo is Diagnosis, which comes later.*
 
-An **alarm** turns the panel red and says what is wrong:
+An **alarm** turns the panel red and says what is wrong. It shows on this page only: behind another page it is kept for the PC,
+and behind [an app from others that reads the engine](#with-apps-from-others) it is not noticed at all.
 
 | Full load | Alarm |
 |---|---|
@@ -223,24 +235,33 @@ They stay in the car, and the installer brings them to the PC:
 
 ## With apps from others
 
-**With DriveDash alone there is nothing to think about.** The dashboard, Chrono, the head-up display and the recording of
-your drives work together, and they go on behind the radio, the navigation, the phone and Android Auto.
+| On the screen | DriveDash |
+|---|---|
+| **DriveDash**, the radio, the navigation, the phone, **Android Auto** | reads and records everything |
+| An app from somebody else that does not read the engine | the same |
+| **An app from somebody else that reads the engine**, such as gauges, a battery page or a fault reader | **steps aside** until you leave that app |
 
-**The one exception is an app made by somebody else that reads the engine too.** The engine control unit answers one app at
-a time. So while such an app is on the screen, DriveDash steps aside and lets it read:
+**Why:** the engine control unit answers one app at a time, so one of the two has to wait. The app you are looking at goes
+first. With DriveDash on the screen, that is DriveDash.
+
+While it has stepped aside:
 
 | Goes on | Pauses |
 |---|---|
-| the head-up display | boost, oil pressure, mixture, fuel rail and ignition, with their alarms |
-| Chrono, but without the slope of the road a run does not count as a best | the gearbox, intake air and exhaust temperatures |
-| the recording of engine speed, gear, road speed, torque, oil and coolant temperature | the recording of all these: the drive has a gap there |
+| the head-up display: engine speed, gear and turns | boost, oil pressure, mixture, fuel rail, ignition |
+| Chrono still times your runs, but they do not count as a best, as the slope of the road is missing | gearbox, intake air and exhaust temperatures |
+| the same drive on the PC: engine speed, gear, road speed, torque, oil and coolant temperature | the same drive on the PC: the columns of all these stay empty for that time |
+| **the car's own warnings**, which do not depend on DriveDash | keeping the alarms for the PC |
 
-There is nothing to press. Once you leave that app, DriveDash reads everything again by itself, mostly within a minute, or
-some two minutes after an app that reads faults. Open the DriveDash page and it goes first. If you go from DriveDash
-straight to such an app, the whole recording can stop for up to a minute, then it goes on as above.
+**When it comes back,** without pressing anything:
 
-If an app from somebody else still shows no values, open **OPTION**, **DriveDash settings** and untick **Keep reading behind
-other pages**. Chrono and the recording then work only while the DriveDash page is open.
+- **You open DriveDash:** after some 10 to 20 seconds, the time the other app needs to let go
+- **You open anything else:** mostly within a minute, and some two minutes after a fault reader
+- **You go from DriveDash straight to such an app:** the whole recording can stop for up to a minute first
+
+**If an app from somebody else shows no values,** it may not tell DriveDash that it is there. Press **OPTION**, choose
+**DriveDash settings** and untick **Keep reading behind other pages**. Chrono and the recording then work only while
+the DriveDash page is open.
 
 ## Will it run on my BMW?
 
@@ -320,6 +341,7 @@ You need a Windows PC, an ENET cable and the root password of your iDrive.
 | **Windows says "Windows protected your PC"** | the program is new and not signed. If you downloaded it from this page, press **More info**, then **Run anyway** |
 | **DriveDash is gone from the menu** | the ignition went off within the two minutes. Nothing is broken: install it again and wait |
 | **You want the other units** | choose them and press **Install again**: your best times and drives stay |
+| **Boost or oil pressure show a dash after another app** | wait some 20 seconds: [that app had the engine control unit](#with-apps-from-others) |
 | **You want to remove it** | press **Remove**, then **Restart iDrive**, and connect once more: that deletes the files |
 
 The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
@@ -330,7 +352,7 @@ The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
 - It adds one folder with the app to the head unit. Removing the app deletes it, with your best times, your drives and
   the event register: press **Get the drives** first.
 - It asks the engine control unit for values with read requests, one at a time, and
-  [lets other apps go first](#with-apps-from-others).
+  [lets the app on the screen go first](#with-apps-from-others).
 - With the head-up display on, it sends pictures to the instrument cluster, which shows them and keeps nothing.
 - **Restart iDrive** in the installer sends the head unit the restart request that workshops use.
 
