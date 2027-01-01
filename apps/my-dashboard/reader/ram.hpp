@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// what the reader shares with the page and with other apps: the clock, the locks, and who wants values
+// what the reader shares with the page and with other apps: the clock, the locks, and what the page wants
 #ifndef APPS_MY_DASHBOARD_READER_RAM_HPP
 #define APPS_MY_DASHBOARD_READER_RAM_HPP
 #include "apps/my-dashboard/dme_record.hpp"
@@ -50,20 +50,6 @@ inline Demand demand(long long now) {
     asked.track = (want & want_track) != 0;
     asked.rest = (want & want_rest) != 0;
     return asked;
-}
-
-// whether the page of another app is shown and needs the tunnel
-inline bool others_ask(long long now) {
-    enum { recent_ms = 3000 };
-    static const char* const files[] = {RAM_OTHER_WANTS, 0};
-    char text[24];
-    for (const char* const* file = files; *file; ++file) {
-        text[0] = 0;
-        read_record(*file, text, sizeof text);
-        const long long written = strtoll(text, 0, 10);
-        if (written > 0 && now - written < recent_ms) return true;
-    }
-    return false;
 }
 
 inline bool publish(const Record& record) {

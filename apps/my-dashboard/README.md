@@ -153,7 +153,10 @@ meanwhile.
   its display first, so open the page once for half a minute.
 - `nbt_dash` then sends a request every 400 ms, about half as many as in front, and at full load as many as in front.
   With two values in a request the advance and the retards need some six seconds more after the page opens.
-- When the page of another app asks for the tunnel, `nbt_dash` leaves it within a second and tries again later.
+- When the page of another app asks for the tunnel, `nbt_dash` leaves it within a second and tries again later. It knows
+  such a page by the clock in `/fs/ram3/<app>-want`, whatever the app is called, and a fault reader by its
+  `fault-codes.progress`, for two minutes after the last change. Until it has the tunnel again the drive goes on with the
+  car's own data.
 - To turn it off, for example while another tool logs the DME, open the page, press **OPTION** and choose
   **DriveDash settings**: the box stays as it is until it is changed, also over a restart. Under the boxes stand
   the version and the address of the project.

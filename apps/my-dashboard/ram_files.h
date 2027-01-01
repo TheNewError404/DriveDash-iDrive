@@ -14,9 +14,9 @@
 #define RAM_DME_WANT "/fs/ram3/my-dashboard-dme-want"
 #define RAM_DME_VALUES "/fs/ram3/my-dashboard-dme"
 #define RAM_DME_INSTANCE_LOCK "/fs/ram3/my-dashboard-dme.lock"
-// where the pages of the other apps write their clock while they need the tunnel
-#define RAM_OTHER_WANTS "/fs/ram3/boost-and-torque-want", "/fs/ram3/boost-sport-want", "/fs/ram3/g-force-want", \
-                        "/fs/ram3/trip-and-fuel-want", "/fs/ram3/acceleration-timer-want"
+// where every app keeps such files, and the one by which a fault reader of another app is seen
+#define RAM_FOLDER "/fs/ram3"
+#define RAM_OTHER_FAULTS RAM_FOLDER "/fault-codes.progress"
 // a strange moment on its way from the page to the event register
 #define RAM_DME_EVENT "/fs/ram3/my-dashboard-event"
 // what the car does, for a program that draws in the head-up display or keeps the drive: page/share.hpp writes it, and

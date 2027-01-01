@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2027-01-01
+
+- Apps from others: while one that reads the engine is on the screen, DriveDash now leaves the connection to each of them,
+  also to apps that are newer than DriveDash and to fault readers. Before, it knew five by name, and others could stay
+  without values. The drive goes on with the car's own data meanwhile
+
 ## 0.2.0 - 2027-01-01
 
 - Head-up display: a bar for the engine speed, the gear, and the turns of Google Maps while Android Auto guides, with a

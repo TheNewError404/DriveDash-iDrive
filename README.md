@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/TheNewError404/DriveDash-iDrive/releases/latest"><b>Download</b></a> ·
-  <a href="#new-in-020">New in 0.2.0</a> ·
+  <a href="#new-in-02">New in 0.2</a> ·
   <a href="#will-it-run-on-my-bmw">Will it run on my BMW?</a> ·
   <a href="#install">Install</a> ·
   <a href="#what-it-does-to-the-car">What it does to the car</a>
@@ -68,7 +68,7 @@ DriveDash runs on the car's own head unit, as a page under **Vehicle information
 > **I make it alone, in my free time.** I work on it when I have the time and feel like it, not continuously, and on the
 > features that interest me. I cannot promise to answer every request or to fix what I cannot test.
 
-## New in 0.2.0
+## New in 0.2
 
 ### Head-up display
 
@@ -221,6 +221,26 @@ They stay in the car, and the installer brings them to the PC:
 
 *Pictures with the car around the screen, and the one on the windscreen, are real photos. The others are made on a PC with example values.*
 
+## With apps from others
+
+**With DriveDash alone there is nothing to think about.** The dashboard, Chrono, the head-up display and the recording of
+your drives work together, and they go on behind the radio, the navigation, the phone and Android Auto.
+
+**The one exception is an app made by somebody else that reads the engine too.** The engine control unit answers one app at
+a time. So while such an app is on the screen, DriveDash steps aside and lets it read:
+
+| Goes on | Pauses |
+|---|---|
+| the head-up display | boost, oil pressure, mixture, fuel rail and ignition, with their alarms |
+| Chrono, but without the slope of the road a run does not count as a best | the gearbox, intake air and exhaust temperatures |
+| the recording of engine speed, gear, road speed, torque, oil and coolant temperature | the recording of all these: the drive has a gap there |
+
+There is nothing to press. Once you leave that app, DriveDash reads everything again by itself: after some ten seconds, or
+two minutes after an app that reads faults. Open the DriveDash page and it goes first.
+
+If an app from somebody else still shows no values, open **OPTION**, **DriveDash settings** and untick **Keep reading behind
+other pages**.
+
 ## Will it run on my BMW?
 
 **If it has an iDrive 4 (NBT Classic), you can try it.**
@@ -280,7 +300,7 @@ The engine control unit of my car is a DME MEVD17.2.
 
 You need a Windows PC, an ENET cable and the root password of your iDrive.
 
-1. Download `DriveDash-Installer-0.2.0.exe` from the
+1. Download `DriveDash-Installer-0.2.1.exe` from the
    [latest release](https://github.com/TheNewError404/DriveDash-iDrive/releases/latest) and start it. It is one file and
    installs nothing on the PC.
 2. Turn the ignition on, connect the cable, type the password and press **Connect**.
@@ -295,7 +315,7 @@ You need a Windows PC, an ENET cable and the root password of your iDrive.
 
 | If | Then |
 |---|---|
-| **You have 0.1.0** | press **Install** over it: your best times stay |
+| **You have an older version** | press **Install** over it: your best times and drives stay |
 | **Windows says "Windows protected your PC"** | the program is new and not signed. If you downloaded it from this page, press **More info**, then **Run anyway** |
 | **DriveDash is gone from the menu** | the ignition went off within the two minutes. Nothing is broken: install it again and wait |
 | **You want the other units** | choose them and press **Install again**: your best times and drives stay |
@@ -308,7 +328,8 @@ The settings are on the iDrive, under **OPTION**, **DriveDash settings**.
 - **It writes nothing to any control unit:** no coding, no setting, and no fault is cleared.
 - It adds one folder with the app to the head unit. Removing the app deletes it, with your best times, your drives and
   the event register: press **Get the drives** first.
-- It asks the engine control unit for values with read requests, one at a time.
+- It asks the engine control unit for values with read requests, one at a time, and
+  [lets other apps go first](#with-apps-from-others).
 - With the head-up display on, it sends pictures to the instrument cluster, which shows them and keeps nothing.
 - **Restart iDrive** in the installer sends the head unit the restart request that workshops use.
 

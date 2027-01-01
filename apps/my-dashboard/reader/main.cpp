@@ -3,6 +3,7 @@
 #include "apps/my-dashboard/reader/drives.hpp"
 #include "apps/my-dashboard/reader/journal.hpp"
 #include "apps/my-dashboard/reader/log.hpp"
+#include "apps/my-dashboard/reader/others.hpp"
 #include "apps/my-dashboard/reader/ram.hpp"
 #include "apps/my-dashboard/reader/tunnel.hpp"
 
@@ -37,7 +38,7 @@ bool only_copy() {
 }
 
 // another page's reader can hold the tunnel for some seconds after its page closed; in the background a page that is
-// shown goes first
+// shown goes first; the drive goes on with the car's own data meanwhile
 bool take_tunnel() {
     long long asked = clock_ms();
     while (!stopping) {
@@ -47,6 +48,7 @@ bool take_tunnel() {
         if (want.wanted) asked = now;
         if (now - asked >= idle_ms) return false;
         journal.poll(now);
+        drives.tick(now, Record());
         usleep(want.rest ? 500000 : 100000);
     }
     return false;
