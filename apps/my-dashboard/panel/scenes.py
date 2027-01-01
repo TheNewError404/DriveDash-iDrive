@@ -31,6 +31,7 @@ SCENES = {
     "maxima": dict(maxima=True, rpm=6980, speed=212, gear=8, torque=402, power=311, boost=960, oil=131,
                    oil_pressure=1900, coolant=110, gearbox=114, iat=61, exhaust=861, rail=198, afr=126,
                    retard=(15, 30, 10, 45, 20, 5), ron=95, throttle=40, volts=141, knock=2),
+    "track": {**PULL, "track": True},
     # an alarm in its first seconds, the same one later, temperatures that only change colour, and the reminder
     "knock": {**PULL, "retard": (0, 15, 75, 30, 5, 0), "knock": 1, "alarm": IDS.alarm_knock, "red": True},
     "lean": {**PULL, "afr": 134, "afr_target": 119, "lean": True, "alarm": IDS.alarm_lean, "red": True},

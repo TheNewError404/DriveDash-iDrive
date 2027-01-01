@@ -127,6 +127,8 @@ def choose(v):
     for part in (engine, boost, tiles, pedals, ignition):
         part(ids, v)
     strip(ids, v)
+    shown = v.get("track") and not v.get("maxima")
+    ids[IDS.model_track] = IDS.img_track + (0 if not shown else IDS.track_red if v.get("red") else IDS.track_calm)
     return ids
 
 

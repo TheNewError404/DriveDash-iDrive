@@ -6,6 +6,7 @@ WHITE = "#ffffff"      # the numbers, which the eye has to find first
 M_BLUE, LIGHT, LINE = "#1c69d4", "#81c4ff", "#3a4453"
 RED = "#e7222e"
 AMBER, GREEN, COLD = "#f2a33c", "#4fd37c", "#7fd0ff"
+CALM = "#c8404a"      # the words of the track mode, quieter than the red of an alarm
 HOT = "#ff4850"       # a red number, lighter than the M red to stand out while the panel is red
 INK = "#d8e0e9"       # the names, a clear step quieter than the numbers
 UNIT = "#b3beca"
@@ -34,6 +35,9 @@ RPM_RIGHT = LEFT + 4 * pitch(LARGE)
 SPEED_RIGHT = RIGHT - width_of("km/h", END_NAME) - UNIT_GAP
 GEAR_BOX = (MIDDLE - 29, TOP_BASE - 51, 58, 56)
 GEAR_BASE, GEAR_SIZE = TOP_BASE, 65
+
+# the track mode, between the gear and the arc
+TRACK_BOX, TRACK_BASE, TRACK_SIZE = (MIDDLE - 56, TOP_BASE + 6, 112, 27), TOP_BASE + 27, 25
 
 # eight tiles in two columns, read the same way in both: symbol, name, number and beside it the unit
 TOP, ROW, TILE = 118, 69, 280

@@ -52,7 +52,7 @@ def check_layout(payload, images):
     check_settings(tree, state)
     check_chrono(tree, state, chrono, images)
     beside = kept_beside(state, models, images, (PANEL_WIDTH, HEIGHT), ORIGIN)
-    assert {IDS.model_back, IDS.model_rpm, IDS.model_oil, IDS.model_boost, IDS.model_status} <= beside
+    assert {IDS.model_back, IDS.model_rpm, IDS.model_oil, IDS.model_boost, IDS.model_track, IDS.model_status} <= beside
     assert not beside & {IDS.model_side_back, IDS.model_rpm_bar, IDS.model_speed, IDS.model_afr, IDS.model_bars}
 
 
@@ -130,7 +130,7 @@ def check_selection(images):
                       slope=None if i % 7 == 2 else i * 2,
                       advance=None if i % 7 == 5 else i * 5, volts=None if i % 7 == 6 else i,
                       retard=None if i % 7 == 4 else [c * abs(i) // 3 for c in range(6)],
-                      maxima=i % 4 == 0, dme=i % 3,
+                      maxima=i % 4 == 0, dme=i % 3, track=i % 3 == 0,
                       blink=i % 2 == 0, knock=(None, 1, 0, 2, 9, 10, 250)[i % 7],
                       alarm=None if i % 5 else abs(i) % IDS.alarm_kinds, red=i % 10 == 0)
         # the colours that the page gives only to values in their range

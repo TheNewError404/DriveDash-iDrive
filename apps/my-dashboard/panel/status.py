@@ -104,6 +104,16 @@ def states():
             (KNOCK + "0", INK, GREEN), *((KNOCK + count, HOT, RED) for count in counts)]
 
 
+# in the order of page/ids.hpp
+def track():
+    x, y, *size = TRACK_BOX
+    for color in None, CALM, WHITE:
+        sheet = Sheet(*size)
+        if color:
+            sheet.text(MIDDLE - x, TRACK_BASE - y, "Track mode", TRACK_SIZE, color, "m", True, 0.4)
+        yield sheet.image
+
+
 # the live view: no count without an event, and no values while the DME says nothing
 def live(index, state):
     sheet = Sheet(*STATUS_BOX[2:])

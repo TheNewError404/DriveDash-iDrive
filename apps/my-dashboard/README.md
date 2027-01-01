@@ -24,6 +24,7 @@ and tested on a 435i F32 (N55, DME MEVD17.2); [other engines](#other-engines) li
   stay until the head unit restarts. The oil pressure counts from five seconds after the engine's
   start, so it is usually the one at idle; it is red only if it was too low for the alarm below.
 - The **stopwatch** button under the flag opens [Chrono](#chrono), which times pulls and brakings.
+- **Track mode** stands in a quiet red between the gear and the boost while its box in the settings is ticked.
 - The engine speed's bar is white up to 4000 rpm, light blue, blue from 4830 and red from 5500. From 5600 rpm all but
   the white part flashes, and the number is red. While the oil is below 80 °C the bar is amber from 4500 rpm to the red.
 - **Super knock** counts the superknock (pre-ignition) events the DME records after the dashboard first reads its
@@ -306,14 +307,14 @@ scaling come from comparing the control units of the same years; **only the N55 
 
 Seen on the car: the reads through the head unit's MOST tunnel with the pause of 100 ms, some 300 replies a minute that
 take 90 ms each, and two values in a request while ten, seven and four are refused; the gear in line with the instrument
-cluster; the brake; the cold engine reminder; no alarm in normal driving; reading behind other pages; the pictures of Chrono and the detection of runs.
+cluster; the brake; the cold engine reminder; no alarm in normal driving; reading behind other pages; the
+pictures of Chrono and the detection of runs; the question for the engine's number; writing the drives; the box of the
+track mode; the head-up display with the turns of Google Maps.
 
 Not seen yet:
 
-- the question for the engine's number, and writing the drives;
 - three values in one request;
 - the targets and the wastegate at full load;
-- the track mode;
 - that a lower wastegate number means more closed: it follows from the end positions that the DME has learned;
 - the limits of the alarms, as no fault has tested them;
 - how exact the slope is, how fast it follows the road and what a hard pull does to it;
@@ -331,7 +332,7 @@ pause. Lines with **probe** follow a few of the car's own values whose meaning i
 
 ## The head-up display
 
-**Not tried on the car in this form yet.** `nbt_hud_solo` draws a bar for the engine speed and the gear in the factory
+`nbt_hud_solo` draws a bar for the engine speed and the gear in the factory
 head-up display, and the next turn while Google Maps guides in Android Auto. The speed and the warnings stay the car's own.
 
 - It starts with the head unit, and the bar comes on once the engine runs. It gives way to BMW's own navigation.

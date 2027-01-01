@@ -11,9 +11,9 @@ struct Shown {
     Readings values;
     Value throttle, brake;
     unsigned gear, status;
-    bool maxima, blink, red;  // red: an alarm has begun
+    bool maxima, blink, red, track;  // red: an alarm has begun
     Judged judged;            // in the maximum view only oil_low, for the session
-    Shown() : gear(gear_none), status(status_waiting), maxima(false), blink(false), red(false) {}
+    Shown() : gear(gear_none), status(status_waiting), maxima(false), blink(false), red(false), track(false) {}
 };
 
 // white, then the M colours, then red; cold oil marks the range to stay under, and from the shift point on all
@@ -101,6 +101,8 @@ inline void draw(Models& m, const Shown& s) {
     pedals(m, s.throttle, s.brake);
     ignition(m, s.values, s.maxima);
     strip(m, s);
+    // the maximum view has its title in that place
+    m.at(model_track) = img_track + (!s.track || s.maxima ? track_none : s.red ? track_red : track_calm);
 }
 
 // the installed images: no digits at all rather than the minus of a missing value

@@ -18,7 +18,7 @@ enum {
     img_throttle = 55750, img_percent = 55780, img_brake = 55890,
     img_advance = 55900, img_fuel = 55963, img_bars = 55980, img_retard = 56030,
     img_volts = 56070, img_status = 56160, img_ron = 56200, img_slope = 56220, img_slope_sign = 56350,
-    img_notice = 56400, img_stopwatch = 56410
+    img_notice = 56400, img_stopwatch = 56410, img_track = 56520
 };
 // Chrono in page/template.xml: its state, the flag button's action there, its title, the image of the button to it,
 // its three pictures from left to right with the notice over them, and the box that clears the best runs
@@ -37,7 +37,7 @@ enum {
     model_afr_target = 243,
     model_throttle = 244, model_percent = 245, model_brake = 246,
     model_advance = 247, model_bars = 248, model_retard = 251, model_volts = 252, model_ron = 253,
-    model_slope = 254, model_slope_sign = 255, model_status = 256, model_end = 257
+    model_slope = 254, model_slope_sign = 255, model_track = 256, model_status = 257, model_end = 258
 };
 // gauge ranges; the engine speed's bar is white below rpm_blue, then in the M colours, and red from rpm_red on
 enum {
@@ -60,6 +60,8 @@ enum {
 // slope_last; its wedge with the sign: up and down, the same two for whole numbers, level, and nothing
 enum { slope_whole = 100, slope_high = 35, slope_last = 125, slope_up = 0, slope_down = 1, slope_wide = 2,
        slope_level = 4, slope_none = 5 };
+// the words of the track mode: nothing, as they are, and light on the red panel of an alarm
+enum { track_none = 0, track_calm = 1, track_red = 2 };
 // glyphs of the gear and of the status image
 enum { gear_none = 0, gear_neutral = 1, gear_reverse = 2, gear_park = 3, gear_first = 4, gear_blank = 13,
        gear_glyphs = 14 };

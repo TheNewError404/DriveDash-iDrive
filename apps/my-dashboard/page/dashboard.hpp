@@ -122,6 +122,7 @@ private:
         s.gear = trip_.motion.gear();
         s.status = status();
         s.blink = blink_;
+        s.track = track_.on();
         return s;
     }
 

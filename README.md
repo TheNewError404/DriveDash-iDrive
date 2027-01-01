@@ -54,7 +54,7 @@ highest and lowest values of the session:
 ![The dashboard while cruising](docs/images/my-dashboard.png)
 
 **Track mode**, a box in the settings, reads the mixture, the fuel rail and the oil pressure more often at full load. It is
-off from the start.
+off from the start, and its name stands between the gear and the boost while it is on.
 
 An alarm turns the panel red and says what is wrong:
 
@@ -119,8 +119,9 @@ the seconds around each alarm are there too. A drive holds no position and nothi
 | Dashboard, its values and reading while another page is shown | driven with |
 | Chrono: its pictures and the detection of runs | driven with |
 | Alarms | no real fault has tested them |
-| Head-up display | driven with |
-| Writing down the drives, the track mode, and other engines than the N55 | tried on a PC only |
+| Head-up display, with the turns of Google Maps | driven with |
+| Writing down the drives, and the track mode | driven with |
+| Other engines than the N55 | tried on a PC only |
 | Installer for Windows | driven with |
 
 ## Coming later

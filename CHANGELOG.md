@@ -7,7 +7,7 @@
 - Drives: the car keeps the last eight, and the installer copies them to the PC, shows them as charts and saves them as
   CSV, with the best times of Chrono and the seconds around each alarm; a box in the settings turns the writing off
 - Track mode: a box in the settings, off from the start, for more frequent readings of the mixture, the rail and the
-  oil pressure at full load
+  oil pressure at full load. Its name stands between the gear and the boost while it is on
 - Other engines: the reader asks the engine control unit which one it is and reads only what that one has. Known are the
   N55, S55, N20, N13, B38, B48, N63TU, S63TU, N47 and N57; only the N55 was tried on a car
 

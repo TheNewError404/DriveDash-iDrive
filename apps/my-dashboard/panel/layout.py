@@ -47,6 +47,7 @@ class Panel(Page):
                 (IDS.model_slope, IDS.img_slope, status.slope_at(), 0, IDS.slope_last)):
             self.at(model, image + self.empty(low, high), left, STRIP_BASE, STRIP_SIZE)
         self.at(IDS.model_slope_sign, IDS.img_slope_sign + IDS.slope_none, status.sign_at(), STRIP_BASE, STRIP_SIZE)
+        self.place(IDS.model_track, IDS.img_track, *TRACK_BOX[:2])
         self.place(IDS.model_status, IDS.img_status, *STATUS_BOX[:2])
         self.beside_split_screen()
         return self.save(target)
@@ -99,7 +100,7 @@ class Panel(Page):
                 (IDS.img_retard, numerals.retards()), (IDS.img_volts, numerals.volts()),
                 (IDS.img_status, status.images()), (IDS.img_slope, numerals.slopes()),
                 (IDS.img_slope_sign, status.signs()), (IDS.img_notice, chrono.notices()),
-                (IDS.img_stopwatch, [chrono.stopwatch()]),
+                (IDS.img_stopwatch, [chrono.stopwatch()]), (IDS.img_track, status.track()),
                 (IDS.img_ron, numerals.fuels(STRIP_SIZE, numerals.RON_WIDTH, "l"))):
             self.add(base, images)
 
@@ -178,6 +179,6 @@ class Panel(Page):
                            (IDS.model_power, IDS.model_arc), (IDS.model_iat, IDS.model_throttle),
                            (IDS.model_advance, IDS.model_volts)):
             gone |= {*range(first, end)}
-        strip = {*range(IDS.model_volts, IDS.model_end)}
+        strip = {*range(IDS.model_volts, IDS.model_end)} - {IDS.model_track}
         self.keep_beside([model for model in self.spots if model not in gone | strip])
         self.keep_beside(strip, min(MAIN_WIDTH - STATUS_BOX[0] - STATUS_BOX[2], 0))
